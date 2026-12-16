@@ -17,6 +17,7 @@ function telaChave(msg) {
     ]);
     form.addEventListener("submit", ev => { ev.preventDefault(); estado.chave = campo.value.trim(); iniciar(); });
     limpar($("main")).appendChild(form);
+    ANIM.entrada(form, Boolean(msg) && /inválida|não foi possível/i.test(msg));
     campo.focus();
 }
 
@@ -33,8 +34,10 @@ function telaInicio() {
     const itens = [...estado.menu];
     const extra = CONFIG.cartaoExtra;
     if (extra && !itens.some(i => i.tela === extra.tela)) itens.push(extra);
-    limpar($("main")).appendChild(el("div", { class: "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" },
-        itens.map(it => UI.cartao(it.titulo, it.descricao, () => abrir(it.tela)))));
+    const grade = el("div", { class: "grid gap-4 sm:grid-cols-2 lg:grid-cols-3" },
+        itens.map(it => UI.cartao(it.titulo, it.descricao, () => abrir(it.tela))));
+    limpar($("main")).appendChild(grade);
+    ANIM.cartoes(grade.children);
 }
 
 async function abrir(tela) {
@@ -87,10 +90,12 @@ function telaTabela(filtro) {
             return;
         }
         linhas.forEach(r => tbody.appendChild(linhaTabela(r)));
+        ANIM.linhas(tbody);
     }
 
     busca.addEventListener("input", () => preencher(busca.value));
     preencher(filtro);
+    ANIM.tela();
 }
 
 // ---------- formulário ----------
