@@ -12,6 +12,14 @@ cor #ff8c00, fontes Changa One e Telex e animações GSAP.
 Crie uma página com o shortcode `[painel_rh]` (plugin Painel de RH) e escolha o modelo **Painel de RH (sem título)**.
 O painel ocupa toda a largura da página, abaixo do topo do tema. Numa página com o modelo padrão ele também funciona, dentro da caixa branca.
 
+## Integração com o plugin (Painel de RH 1.2.0+)
+Na página com o `[painel_rh]`:
+- as abas do painel (Início do RH, Colaboradores, Desligamentos…, Configurações) aparecem no topo do tema, numa segunda linha no computador e dentro do menu sanduíche no celular;
+- o perfil do usuário fica no topo (Meu perfil, Painel do WordPress, Sair);
+- o painel usa o visual do tema (as classes `prh-*` estão em `assets/css/src/tema.css`) e as animações do tema (`window.FANG.anim` em `assets/js/tema.js`). Mudou o tema, mudou o painel.
+
+No WP Admin o painel continua com o visual próprio do plugin.
+
 ## Larguras
 Todas as páginas (topo, conteúdo e rodapé) usam a classe `largura`, que é o `container` padrão do Tailwind:
 

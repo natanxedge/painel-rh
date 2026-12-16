@@ -11,11 +11,13 @@ Cada versão tem uma tag `vX.Y.Z` e uma release no GitHub, criadas sozinhas pelo
 
 ## Plugin WordPress
 O plugin (`wordpress/painel-rh`) tem versões próprias, registradas em `wordpress/painel-rh/CHANGELOG.md` e geradas com `wordpress/versao.sh`. Resumo:
+- Plugin WordPress **1.2.0** (`wordpress/painel-rh`): integração com o tema Fang. No site, as abas do painel vão para o topo do tema, junto do menu e do perfil, e o painel usa o visual, as fontes e as animações do tema. No WP Admin e com outros temas, nada muda.
 - Plugin WordPress **1.1.0** (`wordpress/painel-rh`): mesmo visual do site (logo Fang, topo em vidro, cor #ff8c00, fontes Changa One e Telex, menu sanduíche, animações GSAP) e versionamento do plugin com `wordpress/versao.sh` e `wordpress/painel-rh/CHANGELOG.md`. (#4)
 - Plugin WordPress **1.0.0** (`wordpress/painel-rh`): painel no WP Admin e no shortcode `[painel_rh]`, URL do Apps Script e chave configuradas em Configurações > Painel de RH, chave guardada só no servidor e acesso por perfil de usuário. O Apps Script não muda. (#4)
 
 ## Tema WordPress
 O tema Fang (`wordpress/fang`) tem versões próprias, registradas em `wordpress/fang/CHANGELOG.md` e geradas com `wordpress/versao-tema.sh`. Resumo:
+- Tema WordPress **1.1.0** (`wordpress/fang`): integração com o plugin 1.2.0 (abas do painel no topo do tema, perfil do usuário no topo, painel com o visual e as animações do tema).
 - Tema WordPress **1.0.0** (`wordpress/fang`): visual do painel em todo o site (logo Fang, topo em vidro fixo, menu sanduíche, cor #ff8c00, fontes Changa One e Telex, animações GSAP) e todas as páginas com as larguras padrão do container do Tailwind (640, 768, 1024, 1280 e 1536 px). Convive com o plugin e tem um modelo de página para o `[painel_rh]`.
 
 ## [1.10.0] - 2026-12-16

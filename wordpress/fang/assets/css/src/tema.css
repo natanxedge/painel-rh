@@ -42,7 +42,7 @@
     .topo-conteudo  { @apply largura py-3 flex flex-wrap items-center gap-4; }
     .topo-marca     { @apply flex items-center gap-3 no-underline; }
     /* Menu do topo: no computador fica em linha; no celular (abaixo de md) vira menu sanduíche */
-    .menu-topo        { @apply hidden w-full flex-col gap-2 pb-2 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:justify-end md:pb-0; }
+    .menu-topo        { @apply hidden w-full flex-col gap-2 pb-2 md:flex md:w-auto md:flex-1 md:flex-row md:flex-wrap md:items-center md:justify-end md:pb-0; }
     .menu-topo.aberto { @apply flex; }
     .menu-topo-nav    { @apply flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-2; }
     .menu-topo-nav a  { @apply fonte-titulo flex items-center rounded-md border border-transparent px-3 py-1 text-sm text-slate-700 no-underline transition hover:bg-white/70 hover:border-slate-200; }
@@ -59,6 +59,25 @@
     .btn-sanduiche .icone-fechar,
     .btn-sanduiche[aria-expanded="true"] .icone-abrir  { display: none; }
     .btn-sanduiche[aria-expanded="true"] .icone-fechar { display: inline; }
+
+    /* Abas do Painel de RH no topo: no computador ficam numa segunda linha do topo, abaixo do menu do site e do perfil;
+       no celular entram no menu sanduíche. A aba aberta fica em laranja claro. */
+    .menu-painel[hidden] { display: none; }
+    .menu-painel { @apply border-t border-slate-200/70 pt-2 md:order-last md:basis-full md:pb-0; }
+    .menu-painel a, .menu-painel button { @apply w-full cursor-pointer bg-transparent text-left; }
+    .menu-topo-nav.menu-painel .current-menu-item > a { @apply bg-fang-claro text-fang-escuro shadow-none hover:bg-fang-claro; }
+
+    /* ---------- perfil (usuário logado) ---------- */
+    .perfil         { @apply relative border-t border-slate-200/70 pt-2 md:border-0 md:pt-0; }
+    .perfil-botao   { @apply flex w-full items-center gap-2 rounded-md px-2 py-1 text-sm text-slate-700 hover:bg-white/70 md:w-auto; }
+    .perfil-foto    { @apply h-7 w-7 rounded-full ring-2 ring-fang/40; }
+    .perfil-nome    { @apply fonte-titulo max-w-[10rem] truncate; }
+    .perfil-seta    { @apply hidden text-xs md:inline; }
+    /* No celular os itens do perfil ficam abertos dentro do menu sanduíche; no computador viram menu suspenso */
+    .perfil-menu    { @apply mt-1 flex flex-col gap-1 pl-9 md:absolute md:right-0 md:top-full md:z-40 md:mt-2 md:hidden md:min-w-[12rem] md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-1 md:pl-1 md:shadow-lg; }
+    .perfil-menu.aberto { @apply md:flex; }
+    .perfil-menu a  { @apply block rounded-md px-3 py-1.5 text-sm text-slate-700 no-underline hover:bg-slate-100; }
+    .perfil-entrar  { @apply self-start md:self-auto; }
 
     /* ---------- botões ---------- */
     .btn            { @apply fonte-titulo inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm no-underline transition disabled:opacity-50; }
@@ -135,7 +154,82 @@
 .texto-post .wp-block-image figcaption, .wp-caption-text { @apply text-center text-xs text-slate-500; }
 .screen-reader-text { @apply sr-only; }
 
-/* ---------- Plugin Painel de RH ([painel_rh]) dentro do tema ----------
+/* =============================================
+   PAINEL DE RH (plugin 1.2.0+) com o visual do tema
+   Com o tema ativo, o plugin não carrega o CSS próprio: as classes prh-* abaixo usam os mesmos
+   componentes do tema (btn, campo, cartao…). Mudou o tema, mudou o painel.
+   Ficam fora de @layer para o Tailwind sempre gerar (as classes são criadas pelo JavaScript do plugin).
+   ============================================= */
+.prh-tema                { @apply text-sm text-slate-800; }
+.prh-tema .prh-conteudo  { @apply p-0; }
+.prh-tema .prh-titulo    { @apply titulo mr-auto text-2xl; }
+.prh-tema .prh-vazio     { @apply py-12 text-center text-slate-500; }
+.prh-tema .prh-contador  { @apply mb-2 text-xs text-slate-500; }
+.prh-tema .prh-erro      { @apply rounded-xl border border-red-200 bg-white p-5 text-red-800; }
+.prh-tema .prh-erro p    { @apply my-1.5; }
+.prh-tema .prh-erro a    { @apply text-fang-escuro; }
+.prh-tema .prh-escondido, .prh-escondido { display: none !important; }
+html.prh-sem-rolagem     { overflow: hidden; }
+.prh-oculto-copia        { position: fixed; opacity: 0; }
+
+/* botões e campos */
+.prh-tema .prh-btn            { @apply btn cursor-pointer border border-transparent; }
+.prh-tema .prh-btn-primario   { @apply btn-primario; }
+.prh-tema .prh-btn-secundario { @apply btn-secundario bg-white; }
+.prh-tema .prh-btn-pequeno    { @apply px-2 py-1 text-xs; }
+.prh-tema .prh-campo          { @apply campo w-full; }
+.prh-tema .prh-campo-fixo     { @apply bg-slate-100 text-slate-500; }
+.prh-tema .prh-rotulo         { @apply flex flex-col gap-1 text-xs text-slate-500; }
+.prh-tema .prh-busca          { @apply w-72 max-w-full; }
+
+/* cartões da tela inicial */
+.prh-tema .prh-cartoes        { @apply grade-cartoes; }
+.prh-tema .prh-cartao         { @apply cartao cursor-pointer items-start p-5 text-left; }
+.prh-tema .prh-cartao-titulo  { @apply cartao-titulo mb-1; }
+.prh-tema .prh-cartao-texto   { @apply cartao-texto; }
+
+/* tabela */
+.prh-tema .prh-barra          { @apply mb-4 flex flex-wrap items-center gap-3; }
+.prh-tema .prh-tabela-caixa   { @apply max-h-[calc(100vh-220px)] overflow-auto rounded-xl border border-slate-200 bg-white shadow-sm; }
+.prh-tema .prh-tabela         { @apply min-w-full border-collapse text-sm; }
+.prh-tema .prh-tabela thead   { @apply sticky top-0 z-10 bg-fang text-white; }
+.prh-tema .prh-tabela th      { @apply fonte-titulo whitespace-nowrap border-l border-white/10 px-3 py-2.5 text-left text-sm uppercase tracking-wider; }
+.prh-tema .prh-tabela td      { @apply max-w-xs whitespace-nowrap border-l border-t border-slate-100 bg-white px-3 py-2 align-middle; }
+.prh-tema .prh-tabela tbody tr:nth-child(even) td { @apply bg-slate-50; }
+.prh-tema .prh-tabela tbody tr:hover td           { @apply bg-fang-claro; }
+.prh-tema .prh-tabela .prh-col-acoes   { @apply sticky left-0 z-[1] w-px border-l-0 px-2 py-1; }
+.prh-tema .prh-tabela th.prh-col-acoes { @apply z-[3] bg-fang; }
+.prh-tema .prh-truncar        { @apply overflow-hidden text-ellipsis; }
+
+/* etiquetas e contatos */
+.prh-tema .prh-badge          { @apply inline-block rounded-full px-2 py-0.5 text-xs; }
+.prh-tema .prh-badge-neutro   { @apply bg-slate-100 text-slate-700; }
+.prh-tema .prh-badge-alerta   { @apply bg-amber-100 text-amber-800; }
+.prh-tema .prh-badge-ok       { @apply bg-green-100 text-green-800; }
+.prh-tema .prh-lista          { @apply flex flex-wrap gap-1; }
+.prh-tema .prh-chip-whats     { @apply inline-flex items-center gap-1 rounded-full border border-green-200 bg-green-50 px-2 py-0.5 text-xs text-green-800 no-underline hover:bg-green-100; }
+.prh-tema .prh-link-email     { @apply inline-flex cursor-pointer items-center gap-1 bg-transparent p-0 text-fang-escuro hover:underline; }
+.prh-tema .prh-seta           { @apply text-[11px]; }
+
+/* menu suspenso (fica no <body>) */
+.prh-menu                     { @apply fixed z-[100002] min-w-[11rem] rounded-lg border border-slate-200 bg-white py-1 font-texto shadow-lg; }
+.prh-menu .prh-menu-item      { @apply block w-full cursor-pointer bg-transparent px-4 py-2 text-left text-sm text-slate-800 no-underline hover:bg-slate-100; }
+
+/* janela do formulário */
+.prh-tema .prh-modal          { @apply fixed inset-0 z-[100000] flex items-center justify-center bg-black/40 p-4; }
+.prh-tema .prh-modal-caixa    { @apply flex max-h-[90vh] w-full max-w-3xl flex-col rounded-xl bg-white shadow-xl; }
+.prh-tema .prh-modal-titulo   { @apply fonte-titulo px-6 pb-3 pt-5 text-xl; }
+.prh-tema .prh-modal-campos   { @apply grid grid-cols-1 gap-x-4 gap-y-3 overflow-y-auto px-6 sm:grid-cols-2; }
+.prh-tema .prh-largo          { @apply sm:col-span-2; }
+.prh-tema .prh-modal-rodape   { @apply mt-4 flex justify-end gap-2 border-t px-6 py-4; }
+
+/* aviso flutuante */
+.prh-tema .prh-aviso          { @apply fixed bottom-5 left-1/2 z-[100001] -translate-x-1/2 rounded-lg bg-slate-800 px-4 py-2 text-sm text-white shadow-lg; }
+.prh-tema .prh-aviso-erro     { @apply bg-red-700; }
+.prh-aviso-acesso             { @apply painel p-6 text-slate-700; }
+.prh-aviso-acesso a           { @apply text-fang-escuro; }
+
+/* ---------- Plugin Painel de RH 1.1.0 (versão antiga, com topo próprio) dentro do tema ----------
    O tema já tem o topo fixo com o logo; o topo do painel vira uma barra normal logo abaixo,
    sem ficar preso por cima do topo do tema. */
 .pagina .prh .prh-topo { position: static; }

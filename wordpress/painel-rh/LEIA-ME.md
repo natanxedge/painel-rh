@@ -30,6 +30,14 @@ CHANGELOG.md             histórico de versões do plugin
    - no menu **Painel de RH** do WP Admin, para quem tem acesso;
    - em qualquer página onde você colocar o shortcode `[painel_rh]`. Dica: use um modelo de página "largura total" para a tabela ter mais espaço.
 
+## Com o tema Fang
+Com o tema **Fang** (`wordpress/fang`, 1.1.0 ou mais novo) ativo, o painel se integra ao site: as abas vão para o topo do tema,
+junto do menu e do perfil do usuário (no celular, dentro do menu sanduíche), e o painel usa o visual, as fontes e as animações do tema.
+Use o modelo de página **Painel de RH (sem título)**. No WP Admin o painel continua com o visual próprio.
+
+Outro tema pode fazer o mesmo respondendo ao filtro `painel_rh_tema_script` com o handle do JS dele, que precisa definir
+`window.FANG` (`painel.menu`: a lista `<ul>` das abas; `menu.fechar()`; `anim`: as animações) e estilizar as classes `prh-*`.
+
 O Apps Script (`apps-script/Code.gs`) **não muda**: o plugin usa a mesma API.
 
 ## Segurança

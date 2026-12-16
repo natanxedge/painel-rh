@@ -7,6 +7,15 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao-tema.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.1.0 (2026-12-16)
+- Integração com o plugin Painel de RH 1.2.0: na página do `[painel_rh]`, as abas do painel entram no topo do tema
+  (segunda linha no computador, dentro do menu sanduíche no celular), sem a barra própria do plugin.
+- Perfil no topo: foto e nome do usuário com Meu perfil, Painel do WordPress e Sair (ou "Entrar" para quem não está logado).
+- O painel herda o visual do tema: botões, campos, cartões, tabela, janela de edição, avisos e menus usam os componentes do tema,
+  e o plugin deixa de carregar o CSS, as fontes e o GSAP próprios.
+- As animações do painel passam a ser as do tema (`window.FANG.anim` em `assets/js/tema.js`), com o mesmo respeito a "reduzir movimento".
+- Com o plugin 1.1.0 (antigo) o tema continua funcionando como na 1.0.0.
+
 ## 1.0.0 (2026-12-16)
 - Primeira versão do tema, com o visual do painel: logo Fang (方 em degradê), topo fixo em vidro fosco,
   menu sanduíche no celular, cor principal #ff8c00, fontes Changa One (títulos) e Telex (textos).
