@@ -8,7 +8,11 @@
 // =============================================
 (() => {
     const animar = () => typeof window.gsap !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const telaGrande = window.matchMedia("(min-width: 768px)");
+    // Menu em linha a partir de 768px; com as abas do Painel de RH no topo, só a partir de 1280px (veja tema.css)
+    const mqMd = window.matchMedia("(min-width: 768px)");
+    const mqXl = window.matchMedia("(min-width: 1280px)");
+    const temAbasPainel = () => !!document.querySelector("#fang-menu-painel:not([hidden])");
+    const telaGrande = { get matches() { return temAbasPainel() ? mqXl.matches : mqMd.matches; } };
     const padrao = { duration: 0.35, ease: "power2.out" };
     const LIMITE_LINHAS = 40; // anima só as primeiras linhas de tabelas grandes
 
@@ -73,7 +77,7 @@
     }
     if (botao && menu) {
         botao.addEventListener("click", () => alternarMenu(!menu.classList.contains("aberto")));
-        telaGrande.addEventListener("change", (e) => { if (e.matches) alternarMenu(false); });
+        [mqMd, mqXl].forEach((mq) => mq.addEventListener("change", () => { if (telaGrande.matches) alternarMenu(false); }));
     }
 
     // ---------- perfil (menu suspenso no computador) ----------

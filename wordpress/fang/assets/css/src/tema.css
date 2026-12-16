@@ -42,7 +42,7 @@
     .topo-conteudo  { @apply largura py-3 flex flex-wrap items-center gap-4; }
     .topo-marca     { @apply flex items-center gap-3 no-underline; }
     /* Menu do topo: no computador fica em linha; no celular (abaixo de md) vira menu sanduíche */
-    .menu-topo        { @apply hidden w-full flex-col gap-2 pb-2 md:flex md:w-auto md:flex-1 md:flex-row md:flex-wrap md:items-center md:justify-end md:pb-0; }
+    .menu-topo        { @apply hidden w-full flex-col gap-1 pb-2 md:flex md:w-auto md:flex-1 md:flex-row md:flex-wrap md:items-center md:justify-end md:gap-2 md:pb-0; }
     .menu-topo.aberto { @apply flex; }
     .menu-topo-nav    { @apply flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-2; }
     .menu-topo-nav a  { @apply fonte-titulo flex items-center rounded-md border border-transparent px-3 py-1 text-sm text-slate-700 no-underline transition hover:bg-white/70 hover:border-slate-200; }
@@ -60,12 +60,16 @@
     .btn-sanduiche[aria-expanded="true"] .icone-abrir  { display: none; }
     .btn-sanduiche[aria-expanded="true"] .icone-fechar { display: inline; }
 
-    /* Abas do Painel de RH no topo: no computador ficam numa segunda linha do topo, abaixo do menu do site e do perfil;
-       no celular entram no menu sanduíche. A aba aberta fica em laranja claro. */
+    /* Abas do Painel de RH no topo: na mesma linha e logo à esquerda do menu principal, com o mesmo estilo,
+       como se fossem parte dele (no celular, dentro do menu sanduíche). Enquanto as abas aparecem,
+       a aba aberta do painel é a que fica destacada, e não o item da página do menu do site. */
     .menu-painel[hidden] { display: none; }
-    .menu-painel { @apply border-t border-slate-200/70 pt-2 md:order-last md:basis-full md:pb-0; }
     .menu-painel a, .menu-painel button { @apply w-full cursor-pointer bg-transparent text-left; }
-    .menu-topo-nav.menu-painel .current-menu-item > a { @apply bg-fang-claro text-fang-escuro shadow-none hover:bg-fang-claro; }
+    .menu-topo:has(.menu-painel:not([hidden])) .menu-topo-nav:not(.menu-painel) .current-menu-item > a,
+    .menu-topo:has(.menu-painel:not([hidden])) .menu-topo-nav:not(.menu-painel) .current_page_item > a { @apply bg-transparent text-slate-700 shadow-none hover:bg-white/70 hover:border-slate-200; }
+    /* Com as abas, os itens ficam um pouco mais compactos para caber tudo numa linha */
+    .menu-topo:has(.menu-painel:not([hidden])) .menu-topo-nav { @apply md:gap-1; }
+    .menu-topo:has(.menu-painel:not([hidden])) .menu-topo-nav a { @apply md:px-2; }
 
     /* ---------- perfil (usuário logado) ---------- */
     .perfil         { @apply relative border-t border-slate-200/70 pt-2 md:border-0 md:pt-0; }
@@ -136,6 +140,20 @@
 
     /* ---------- acessibilidade ---------- */
     .pular-conteudo { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg; }
+}
+
+/* Com as abas do Painel de RH, o menu completo só cabe numa linha a partir de 1280px (xl).
+   Entre 768 e 1279px ele vira menu sanduíche, como no celular, em vez de quebrar em duas linhas. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+    .topo:has(.menu-painel:not([hidden])) .btn-sanduiche { display: inline-flex; }
+    .topo:has(.menu-painel:not([hidden])) .menu-topo { display: none; width: 100%; flex: none; flex-direction: column; align-items: stretch; gap: .25rem; padding-bottom: .5rem; }
+    .topo:has(.menu-painel:not([hidden])) .menu-topo.aberto { display: flex; }
+    .topo:has(.menu-painel:not([hidden])) .menu-topo-nav { flex-direction: column; gap: .25rem; }
+    .topo:has(.menu-painel:not([hidden])) .menu-topo-nav a { padding-left: .75rem; padding-right: .75rem; }
+    .topo:has(.menu-painel:not([hidden])) .perfil { border-top: 1px solid rgb(226 232 240 / .7); padding-top: .5rem; }
+    .topo:has(.menu-painel:not([hidden])) .perfil-botao { width: 100%; }
+    .topo:has(.menu-painel:not([hidden])) .perfil-seta { display: none; }
+    .topo:has(.menu-painel:not([hidden])) .perfil-menu { display: flex; position: static; margin-top: .25rem; min-width: 0; border: 0; background: transparent; box-shadow: none; padding: 0 0 0 2.25rem; }
 }
 
 /* ---------- WordPress ---------- */
