@@ -54,8 +54,9 @@ const UI = {
         const a = $("aviso");
         a.textContent = msg;
         a.className = erro ? "aviso aviso-erro" : "aviso";
+        ANIM.aviso(a);
         clearTimeout(UI.aviso.t);
-        UI.aviso.t = setTimeout(() => a.classList.add("hidden"), erro ? 7000 : 2500);
+        UI.aviso.t = setTimeout(() => ANIM.avisoSair(a, () => a.classList.add("hidden")), erro ? 7000 : 2500);
     },
 
     carregando(texto) {
@@ -78,6 +79,7 @@ const UI = {
             const cabeAbaixo = r.bottom + 4 + menu.offsetHeight <= window.innerHeight;
             menu.style.top = (cabeAbaixo ? r.bottom + 4 : r.top - menu.offsetHeight - 4) + "px";
             menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - menu.offsetWidth - 8)) + "px";
+            ANIM.menu(menu);
         },
         fechar() {
             $("menuSuspenso")?.remove();
@@ -90,6 +92,7 @@ const UI = {
             $("menuTopo").classList.toggle("aberto", abrir);
             $("btnMenu").setAttribute("aria-expanded", String(abrir));
             $("btnMenu").setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+            ANIM.menuTopo($("menuTopo"), abrir);
         },
         fechar() { UI.menuTopo.alternar(false); },
         // Mostra ou esconde o botão sanduíche e o Sair (só aparecem com alguém logado)
@@ -101,8 +104,15 @@ const UI = {
     },
 
     modal: {
-        abrir(titulo) { $("modalTitulo").textContent = titulo; $("modal").classList.remove("hidden"); },
-        fechar() { $("modal").classList.add("hidden"); }
+        abrir(titulo) {
+            $("modalTitulo").textContent = titulo;
+            $("modal").classList.remove("hidden");
+            ANIM.modalAbrir($("modal"), $("frm"));
+        },
+        fechar() {
+            if ($("modal").classList.contains("hidden")) return;
+            ANIM.modalFechar($("modal"), $("frm"), () => $("modal").classList.add("hidden"));
+        }
     }
 };
 

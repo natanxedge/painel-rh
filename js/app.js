@@ -1,6 +1,6 @@
 // =============================================
 // PAINEL DE RH: estado, configuração e início
-// Ordem dos arquivos: util → api → ui → celulas → telas → app
+// Ordem dos arquivos: util → animacoes → api → ui → celulas → telas → app
 // =============================================
 
 let CONFIG = null;
@@ -39,6 +39,7 @@ $("home").addEventListener("click", () => { if (estado.menu.length) telaInicio()
 $("sair").addEventListener("click", () => sair());
 $("btnMenu").addEventListener("click", () => UI.menuTopo.alternar());
 
+ANIM.topo();
 carregarConfig()
     .then(iniciar)
     .catch(e => UI.carregando("Erro ao carregar a configuração: " + e.message));
