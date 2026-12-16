@@ -264,8 +264,14 @@
             onclick: ev => { if (ev.target === tela$.modal) UI.modal.fechar(); } }, form);
 
         const topo = el("header", { class: "prh-topo" }, [
-            el("button", { type: "button", class: "prh-marca", text: "Painel de RH",
-                onclick: () => { if (estado.menu.length) telaInicio(); } }),
+            el("button", { type: "button", class: "prh-marca", title: "Ir para o início",
+                onclick: () => { if (estado.menu.length) telaInicio(); } }, [
+                el("span", { class: "prh-logo", role: "img", "aria-label": "Fang" }, [
+                    el("span", { class: "prh-logo-simbolo", "aria-hidden": "true", text: "方" }),
+                    el("span", { class: "prh-logo-nome", "aria-hidden": "true", text: "Fang" })
+                ]),
+                el("span", { class: "prh-subtitulo", text: "Painel de RH" })
+            ]),
             tela$.nav,
             PRH.ajustes ? el("a", { class: "prh-btn prh-btn-nav prh-ajustes", href: PRH.ajustes, text: "⚙ Configurações" }) : null
         ]);
