@@ -6,6 +6,24 @@
     <title>Fang · Painel de RH</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ff0000%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ff8c00%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%2250%22 y=%2286%22 font-size=%2290%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22url(%23g)%22%3E方%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        // Cores da marca Fang, disponíveis em qualquer utilitário do Tailwind:
+        // bg-fang-vermelho, text-fang-escuro, border-fang-laranja, from-fang-vermelho, to-fang-laranja…
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        fang: {
+                            vermelho: "#ff0000",
+                            laranja: "#ff8c00",
+                            escuro: "#c2410c",
+                            claro: "#fff4ec"
+                        }
+                    }
+                }
+            }
+        };
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Changa+One&family=Noto+Sans+SC:wght@900&display=swap" rel="stylesheet">
@@ -24,12 +42,23 @@
             .texto-apoio   { @apply text-sm text-slate-500; }
             .painel        { @apply bg-white rounded-xl shadow; }
 
+            /* ---------- cor principal Fang ----------
+               Degradê da marca: linear-gradient(135deg, #ff0000, #ff8c00).
+               bg-fang      → fundo em degradê (botões, cabeçalho da tabela…)
+               texto-fang   → texto em degradê (logo, títulos)
+               borda-fang   → borda em degradê, mantendo o fundo branco */
+            .bg-fang     { background-image: linear-gradient(135deg, theme(colors.fang.vermelho), theme(colors.fang.laranja)); }
+            .texto-fang  { background-image: linear-gradient(135deg, theme(colors.fang.vermelho), theme(colors.fang.laranja));
+                           -webkit-background-clip: text; background-clip: text; color: transparent; }
+            .borda-fang  { border: 1px solid transparent;
+                           background: linear-gradient(white, white) padding-box,
+                                       linear-gradient(135deg, theme(colors.fang.vermelho), theme(colors.fang.laranja)) border-box; }
+
             /* ---------- logo Fang ----------
                O tamanho vem do font-size da classe de tamanho (logo-topo, logo-entrada…);
                símbolo, nome e espaço acompanham em "em". */
             .logo        { display: inline-flex; align-items: center; gap: 0.14em; font-size: 100px; line-height: 1; }
-            .logo-symbol { font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 1em; line-height: 1;
-                           background: linear-gradient(135deg, #ff0000, #ff8c00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+            .logo-symbol { @apply texto-fang; font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 1em; line-height: 1; }
             .logo-name   { font-family: "Changa One", sans-serif; font-size: 1em; line-height: 1; color: #000; }
             .logo-topo     { font-size: 26px; }
             .logo-entrada  { font-size: 56px; }
@@ -43,21 +72,21 @@
 
             /* ---------- botões ---------- */
             .btn            { @apply inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm transition disabled:opacity-50; }
-            .btn-primario   { @apply bg-blue-900 text-white hover:bg-blue-800; }
-            .btn-secundario { @apply border border-blue-900 text-blue-900 hover:bg-blue-50; }
+            .btn-primario   { @apply bg-fang text-white font-medium shadow-sm hover:brightness-110 hover:shadow; }
+            .btn-secundario { @apply border border-fang-escuro text-fang-escuro hover:bg-fang-claro; }
             .btn-claro      { @apply border border-slate-300 bg-white/40 text-slate-700 px-3 py-1 hover:bg-white/80; }
             .btn-nav        { @apply border border-transparent text-slate-700 px-3 py-1 hover:bg-white/70 hover:border-slate-200; }
-            .btn-nav-ativo  { @apply border border-blue-900 bg-blue-900 text-white px-3 py-1 shadow-sm; }
+            .btn-nav-ativo  { @apply border border-transparent bg-fang text-white font-medium px-3 py-1 shadow-sm; }
             .btn-pequeno    { @apply px-2 py-1 text-xs; }
 
             /* ---------- campos ---------- */
-            .campo      { @apply rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/30 focus:border-blue-900; }
+            .campo      { @apply rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-fang-laranja/40 focus:border-fang-laranja; }
             .campo-fixo { @apply bg-slate-100 text-slate-500; }
             .rotulo     { @apply flex flex-col gap-1 text-xs text-slate-500; }
 
             /* ---------- cartões da tela inicial ---------- */
-            .cartao        { @apply text-left bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-900 hover:shadow transition; }
-            .cartao-titulo { @apply font-semibold text-blue-900 mb-1; }
+            .cartao        { @apply text-left bg-white rounded-xl border border-slate-200 p-5 hover:border-fang-laranja hover:shadow transition; }
+            .cartao-titulo { @apply font-semibold text-fang-escuro mb-1; }
             .cartao-texto  { @apply text-sm text-slate-500; }
 
             /* ---------- tabela ---------- */
@@ -65,14 +94,14 @@
             .contador      { @apply text-xs text-slate-500 mb-2; }
             .tabela-caixa  { @apply bg-white rounded-xl border border-slate-200 shadow-sm overflow-auto max-h-[calc(100vh-200px)]; }
             .tabela        { @apply min-w-full text-sm; }
-            .tabela thead  { @apply sticky top-0 z-10 bg-blue-900 text-white; }
+            .tabela thead  { @apply sticky top-0 z-10 bg-fang text-white; }
             .tabela th     { @apply px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide whitespace-nowrap border-l border-white/10; }
             .tabela td     { @apply px-3 py-2 whitespace-nowrap max-w-xs border-l border-slate-100 bg-white; }
             .tabela tbody tr          { @apply border-t border-slate-100; }
             .tabela tbody tr:nth-child(even) td { @apply bg-slate-50; }
-            .tabela tbody tr:hover td { @apply bg-blue-50; }
+            .tabela tbody tr:hover td { @apply bg-fang-claro; }
             .tabela .col-acoes        { @apply sticky left-0 w-px px-2 py-1 border-l-0; }
-            .tabela th.col-acoes      { @apply bg-blue-900; }
+            .tabela th.col-acoes      { @apply bg-fang-vermelho; }
             .mensagem-vazia { @apply py-12 text-center text-slate-500; }
 
             /* ---------- etiquetas e contatos ---------- */
@@ -81,7 +110,7 @@
             .badge-alerta { @apply bg-amber-100 text-amber-800; }
             .badge-ok     { @apply bg-green-100 text-green-800; }
             .chip-whats   { @apply inline-flex items-center gap-1 rounded-full bg-green-50 text-green-800 border border-green-200 px-2 py-0.5 text-xs hover:bg-green-100; }
-            .link-email   { @apply inline-flex items-center gap-1 text-blue-800 hover:underline; }
+            .link-email   { @apply inline-flex items-center gap-1 text-fang-escuro hover:underline; }
 
             /* ---------- menu suspenso ---------- */
             .menu      { @apply fixed z-40 min-w-[11rem] rounded-lg border border-slate-200 bg-white py-1 shadow-lg; }
