@@ -18,6 +18,8 @@ apps-script/Code.gs vai no Apps Script da planilha (não sobe pro GitHub)
 ## WordPress
 Também existe uma versão em plugin de WordPress, em `wordpress/painel-rh/` (veja o `LEIA-ME.md` de lá). Ela usa o mesmo Apps Script.
 
+Para o site inteiro com o mesmo visual, há o tema **Fang** em `wordpress/fang/` (veja o `LEIA-ME.md` de lá): todas as páginas seguem as larguras padrão do container do Tailwind e ele tem um modelo de página pronto para o shortcode `[painel_rh]`.
+
 ## 1. API no Apps Script
 1. Na planilha: **Extensões > Apps Script**. Apague o código antigo e cole `apps-script/Code.gs`. Se existir o arquivo `Index` da versão anterior, pode apagar.
 2. **Configurações do projeto** (engrenagem) > **Propriedades do script** > **Adicionar propriedade**: nome `CHAVE_ACESSO`, valor uma senha forte que você escolher. Salve.

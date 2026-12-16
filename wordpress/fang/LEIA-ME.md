@@ -1,0 +1,42 @@
+# Tema Fang (WordPress)
+
+Tema com o mesmo visual do Painel de RH: logo Fang, topo fixo em vidro fosco, menu sanduíche no celular,
+cor #ff8c00, fontes Changa One e Telex e animações GSAP.
+
+## Instalar
+1. WP Admin > Aparência > Temas > Adicionar novo > Enviar tema e escolha `fang-X.Y.Z.zip`.
+2. Ative o tema.
+3. Aparência > Menus: crie um menu e marque **Menu do topo** (e, se quiser, **Menu do rodapé**). Sem menu, o topo lista as páginas.
+
+## Página do Painel de RH
+Crie uma página com o shortcode `[painel_rh]` (plugin Painel de RH) e escolha o modelo **Painel de RH (sem título)**.
+O painel ocupa toda a largura da página, abaixo do topo do tema. Numa página com o modelo padrão ele também funciona, dentro da caixa branca.
+
+## Larguras
+Todas as páginas (topo, conteúdo e rodapé) usam a classe `largura`, que é o `container` padrão do Tailwind:
+
+| Tela a partir de | Largura máxima |
+|---|---|
+| 0 (celular) | 100% |
+| 640px (sm) | 640px |
+| 768px (md) | 768px |
+| 1024px (lg) | 1024px |
+| 1280px (xl) | 1280px |
+| 1536px (2xl) | 1536px |
+
+Com 1rem (16px) de espaço interno nas laterais.
+
+## Mudar o visual
+O CSS sai do Tailwind. Edite `assets/css/src/tema.css` (ou as classes nos `.php`) e gere de novo:
+
+```
+cd wordpress/fang
+npm install
+npm run build
+```
+
+O arquivo gerado (`assets/css/tema.css`) vai junto no repositório e no .zip, então o site não precisa do Node.
+
+## Nova versão
+`wordpress/versao-tema.sh 1.1.0` troca a versão no `style.css`, gera o CSS e cria `fang-1.1.0.zip`.
+Escreva o que mudou em `CHANGELOG.md` (do tema e da raiz).

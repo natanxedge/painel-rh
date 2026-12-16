@@ -1,0 +1,144 @@
+/* =============================================
+   TEMA FANG (WordPress) — arquivo de origem do Tailwind
+   Edite aqui e rode "npm run build" para gerar assets/css/tema.css.
+   Os nomes das classes são os mesmos do painel (index.html), para o visual ficar igual.
+   ============================================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html { @apply scroll-smooth; }
+    body { @apply font-texto; }
+    h1, h2, h3, h4, h5, h6 { @apply font-titulo font-normal tracking-wide; }
+}
+
+@layer components {
+    /* ---------- base ---------- */
+    .pagina        { @apply bg-slate-100 text-slate-800 min-h-screen flex flex-col; }
+    /* Largura de todas as páginas: container do Tailwind (640 / 768 / 1024 / 1280 / 1536 px) */
+    .largura       { @apply container mx-auto; }
+    .conteudo      { @apply largura flex-1 py-8; }
+    /* Changa One tem um só peso: títulos usam font-normal para não engrossar artificialmente */
+    .fonte-titulo  { @apply font-titulo font-normal tracking-wide; }
+    .fonte-texto   { @apply font-texto; }
+    .titulo        { @apply fonte-titulo text-3xl text-slate-900; }
+    .texto-apoio   { @apply text-sm text-slate-500; }
+    .painel        { @apply bg-white rounded-xl shadow; }
+    .texto-fang    { @apply text-fang; }
+
+    /* ---------- logo Fang ---------- */
+    .logo        { display: inline-flex; align-items: center; gap: 0.14em; font-size: 100px; line-height: 1; }
+    .logo-symbol { background-image: linear-gradient(135deg, theme(colors.fang.vermelho), theme(colors.fang.DEFAULT));
+                   -webkit-background-clip: text; background-clip: text; color: transparent;
+                   font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 1em; line-height: 1; }
+    .logo-name   { font-family: "Changa One", sans-serif; font-size: 1em; line-height: 1; color: #000; }
+    .logo-topo     { font-size: 26px; }
+    .logo-entrada  { font-size: 56px; }
+
+    /* ---------- cabeçalho ---------- */
+    /* Vidro fosco: fundo branco translúcido + desfoque do que passa por baixo. Fixo ao rolar. */
+    .topo           { @apply sticky top-0 z-30 bg-white/60 backdrop-blur-md backdrop-saturate-150 border-b border-white/60 shadow-sm text-slate-800; }
+    .topo-conteudo  { @apply largura py-3 flex flex-wrap items-center gap-4; }
+    .topo-marca     { @apply flex items-center gap-3 no-underline; }
+    /* Menu do topo: no computador fica em linha; no celular (abaixo de md) vira menu sanduíche */
+    .menu-topo        { @apply hidden w-full flex-col gap-2 pb-2 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:justify-end md:pb-0; }
+    .menu-topo.aberto { @apply flex; }
+    .menu-topo-nav    { @apply flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-2; }
+    .menu-topo-nav a  { @apply fonte-titulo flex items-center rounded-md border border-transparent px-3 py-1 text-sm text-slate-700 no-underline transition hover:bg-white/70 hover:border-slate-200; }
+    .menu-topo-nav .current-menu-item > a,
+    .menu-topo-nav .current_page_item > a,
+    .menu-topo-nav .current-menu-ancestor > a { @apply bg-fang text-white shadow-sm hover:bg-fang-escuro hover:border-transparent; }
+    /* Submenus: abaixo do item no celular, suspensos no computador */
+    .menu-topo-nav li       { @apply relative; }
+    .menu-topo-nav .sub-menu,
+    .menu-topo-nav .children { @apply flex flex-col gap-1 pl-4 md:absolute md:left-0 md:top-full md:z-40 md:hidden md:min-w-[11rem] md:rounded-lg md:border md:border-slate-200 md:bg-white md:p-1 md:shadow-lg; }
+    .menu-topo-nav li:hover > .sub-menu, .menu-topo-nav li:focus-within > .sub-menu,
+    .menu-topo-nav li:hover > .children, .menu-topo-nav li:focus-within > .children { @apply md:flex; }
+    .btn-sanduiche    { @apply ml-auto inline-flex items-center justify-center w-10 h-10 rounded-md text-slate-700 hover:bg-white/70 md:hidden; }
+    .btn-sanduiche .icone-fechar,
+    .btn-sanduiche[aria-expanded="true"] .icone-abrir  { display: none; }
+    .btn-sanduiche[aria-expanded="true"] .icone-fechar { display: inline; }
+
+    /* ---------- botões ---------- */
+    .btn            { @apply fonte-titulo inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm no-underline transition disabled:opacity-50; }
+    .btn-primario   { @apply bg-fang text-white shadow-sm hover:bg-fang-escuro hover:shadow; }
+    .btn-secundario { @apply border border-fang-escuro text-fang-escuro hover:bg-fang-claro; }
+    .btn-claro      { @apply border border-slate-300 bg-white/40 text-slate-700 px-3 py-1 hover:bg-white/80; }
+
+    /* ---------- campos ---------- */
+    .campo      { @apply rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-fang/40 focus:border-fang; }
+
+    /* ---------- cartões (lista de posts) ---------- */
+    .grade-cartoes { @apply grid gap-4 sm:grid-cols-2 lg:grid-cols-3; }
+    .cartao        { @apply flex flex-col overflow-hidden bg-white rounded-xl border border-slate-200 hover:border-fang hover:shadow transition; }
+    .cartao-imagem { @apply aspect-video w-full object-cover; }
+    .cartao-corpo  { @apply flex flex-1 flex-col gap-2 p-5; }
+    .cartao-titulo { @apply fonte-titulo text-lg text-fang-escuro; }
+    .cartao-titulo a { @apply no-underline hover:underline; }
+    .cartao-texto  { @apply text-sm text-slate-500; }
+
+    /* ---------- artigo / página ---------- */
+    .cabecalho-pagina { @apply mb-6; }
+    .artigo           { @apply painel p-6 sm:p-8; }
+    .artigo-imagem    { @apply mb-6 w-full rounded-lg object-cover; }
+    .meta             { @apply mt-1 text-sm text-slate-500; }
+    .meta a           { @apply text-fang-escuro no-underline hover:underline; }
+    .texto-post       { @apply prose prose-fang max-w-none prose-headings:font-titulo prose-headings:font-normal prose-headings:tracking-wide prose-a:no-underline hover:prose-a:underline; }
+
+    /* ---------- paginação e navegação entre posts ---------- */
+    .paginacao                { @apply mt-8 flex flex-wrap justify-center gap-2; }
+    .paginacao .page-numbers  { @apply fonte-titulo rounded-md border border-slate-300 bg-white px-3 py-1 text-sm text-slate-700 no-underline hover:border-fang; }
+    .paginacao .current       { @apply border-fang bg-fang text-white; }
+    .nav-posts                { @apply mt-6 grid gap-3 sm:grid-cols-2; }
+    .nav-posts a              { @apply block rounded-xl border border-slate-200 bg-white p-4 no-underline hover:border-fang; }
+    .nav-posts .nav-next      { @apply sm:text-right; }
+
+    /* ---------- comentários ---------- */
+    .comentarios            { @apply painel mt-6 p-6 sm:p-8; }
+    .comentarios ol         { @apply list-none p-0; }
+    .comentarios .comment-body { @apply border-b border-slate-100 py-4; }
+    .comentarios .children  { @apply list-none pl-6; }
+    .comentarios input[type=text], .comentarios input[type=email], .comentarios input[type=url],
+    .comentarios textarea   { @apply campo w-full; }
+    .comentarios .submit    { @apply btn btn-primario cursor-pointer border-0; }
+    .comentarios label      { @apply block text-xs text-slate-500 mb-1; }
+    .comentarios p          { @apply mb-3; }
+
+    /* ---------- busca ---------- */
+    .busca { @apply flex gap-2; }
+    .busca .campo { @apply flex-1; }
+
+    /* ---------- rodapé ---------- */
+    .rodape          { @apply border-t border-slate-200 bg-white/60; }
+    .rodape-conteudo { @apply largura flex flex-col gap-3 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between; }
+    .rodape-menu     { @apply flex flex-wrap gap-3; }
+    .rodape-menu a   { @apply text-slate-500 no-underline hover:text-fang-escuro; }
+
+    /* ---------- acessibilidade ---------- */
+    .pular-conteudo { @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:shadow-lg; }
+}
+
+/* ---------- WordPress ---------- */
+/* Topo abaixo da barra preta do WordPress (quando a pessoa está logada) */
+@media (min-width: 601px) {
+    body.admin-bar .topo { top: var(--wp-admin--admin-bar--height, 32px); }
+}
+/* Blocos largos e de largura total saem do texto, mas nunca da largura da página */
+.texto-post .alignwide { margin-left: 0; margin-right: 0; }
+.texto-post .alignfull { margin-left: -1.5rem; margin-right: -1.5rem; max-width: none; }
+@media (min-width: 640px) { .texto-post .alignfull { margin-left: -2rem; margin-right: -2rem; } }
+.texto-post .aligncenter { margin-left: auto; margin-right: auto; }
+.texto-post .alignleft  { float: left; margin-right: 1.5rem; }
+.texto-post .alignright { float: right; margin-left: 1.5rem; }
+.texto-post .wp-block-button__link { @apply btn btn-primario; }
+.texto-post .wp-block-image figcaption, .wp-caption-text { @apply text-center text-xs text-slate-500; }
+.screen-reader-text { @apply sr-only; }
+
+/* ---------- Plugin Painel de RH ([painel_rh]) dentro do tema ----------
+   O tema já tem o topo fixo com o logo; o topo do painel vira uma barra normal logo abaixo,
+   sem ficar preso por cima do topo do tema. */
+.pagina .prh .prh-topo { position: static; }
+.pagina .prh.prh-no-admin { margin: 0; }
+/* O logo Fang já está no topo do tema: não repete dentro do painel ("Painel" no menu do topo volta ao início dele). */
+.pagina .prh .prh-marca { display: none; }
