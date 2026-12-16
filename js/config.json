@@ -1,6 +1,8 @@
 {
     "_leia": "Configuração do painel. Para trocar a API ou ajustar telas e colunas, edite somente este arquivo. Os padrões de coluna são expressões regulares, sem diferenciar maiúsculas.",
 
+    "versao": "1.10.0",
+
     "apiUrl": "https://script.google.com/macros/s/AKfycbxBBwzJ3ZTVqvTKSNAgHo39nmmug-Z-Brfqf0mwI06LWd689-pR7NiGXhm_7ffIcEbRcw/exec",
 
     "telas": {
