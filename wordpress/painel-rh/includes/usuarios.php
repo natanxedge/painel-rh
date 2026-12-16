@@ -145,7 +145,8 @@ function painel_rh_planejar_usuarios($incluir_desligados) {
 /** Cria o usuário Funcionário de um item "criar". Devolve o ID ou WP_Error. */
 function painel_rh_criar_usuario_funcionario(array $item) {
     $partes = preg_split('/\s+/u', $item['nome']);
-    $primeiro = array_shift($partes);
+    array_shift($partes);
+    $primeiro = painel_rh_primeiro_nome($item['nome']);
     $email = ($item['email'] !== '' && is_email($item['email']) && !email_exists($item['email'])) ? $item['email'] : '';
 
     $id = wp_insert_user(array(

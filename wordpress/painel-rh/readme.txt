@@ -1,7 +1,7 @@
 === Painel de RH ===
 Requires at least: 6.0
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.3.0
 License: GPLv2 or later
 
 Painel de RH ligado à planilha do Google pelo Apps Script, com URL e chave configuradas no WP Admin.
@@ -10,6 +10,9 @@ Painel de RH ligado à planilha do Google pelo Apps Script, com URL e chave conf
 Configure em Configurações > Painel de RH. Use o menu "Painel de RH" no admin ou o shortcode [painel_rh] numa página.
 
 == Changelog ==
+= 1.3.0 =
+* Perfis Funcionário e Analista de RH, criação de usuários pela planilha, troca de senha no primeiro acesso e estrutura de Minhas provas.
+
 = 1.2.0 =
 * Integração com o tema Fang: abas no topo do tema, visual e animações do tema no site.
 

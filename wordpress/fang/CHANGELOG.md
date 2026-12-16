@@ -7,6 +7,12 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao-tema.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.3.0 (2026-12-16)
+- Página inicial com **cartão de login** (CPF e senha). Senha errada volta para a página inicial com o aviso.
+  Quem já entrou vê um cartão de boas-vindas com Abrir o Painel de RH (Analista de RH e administrador), Trocar senha e Sair.
+- Funcionário logado vê as **Minhas provas** na página inicial, logo abaixo do cartão (plugin Painel de RH 1.3.0+).
+- Perfil no topo: links Painel de RH e Trocar senha; "Meu perfil" some para o funcionário, que não entra no WP Admin.
+
 ## 1.2.0 (2026-12-16)
 - As abas do Painel de RH ficam na mesma linha e logo à esquerda do menu principal, com o mesmo estilo, como parte dele
   (antes ficavam numa segunda linha separada). A aba aberta do painel é a destacada em laranja.

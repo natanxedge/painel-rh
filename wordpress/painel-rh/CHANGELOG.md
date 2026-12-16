@@ -7,6 +7,18 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.3.0 (2026-12-16)
+- Perfis novos: **Funcionário** (entra no site e vê só as próprias provas; não vê a barra do WordPress nem entra no WP Admin)
+  e **Analista de RH** (usa o Painel de RH no site e no WP Admin, sem ser administrador). Criados sozinhos ao ativar ou atualizar.
+- **Usuários > Criar pela planilha**: lê a aba Colaboradores pelo Apps Script e cria um usuário Funcionário por colaborador
+  (login = CPF só números; senha inicial = primeiro nome com inicial maiúscula + "@" + ano de nascimento). Mostra antes o que
+  vai criar, pula quem já tem usuário e, por padrão, os desligados. O Apps Script não muda.
+- **Troca de senha obrigatória no primeiro acesso** para os usuários criados pela planilha (a senha inicial é fácil de adivinhar),
+  com mínimo de 8 caracteres. Até trocar, o site e o painel levam para a troca. A mesma tela serve para trocar a senha depois.
+- Login aceita o CPF com pontos e traço (vira só números).
+- Estrutura de **Minhas provas** (shortcode `[painel_rh_minhas_provas]` e filtro `painel_rh_provas_do_usuario`), pronta para quando
+  as provas existirem. Cada usuário criado fica ligado ao colaborador pelo ID da planilha.
+
 ## 1.2.0 (2026-12-16)
 - Integração com temas compatíveis (tema Fang 1.1.0+), pelo filtro `painel_rh_tema_script`: no site, as abas vão para o topo do tema,
   junto do menu e do perfil, e o painel usa o visual, as fontes e as animações do tema (sem carregar CSS, fontes e GSAP próprios).
