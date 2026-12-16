@@ -10,7 +10,7 @@ if (!defined('ABSPATH')) {
 
 /** Carrega o CSS e o JS do painel e passa a configuração para o navegador (sem a chave). */
 function painel_rh_carregar_arquivos($no_admin) {
-    wp_enqueue_style('painel-rh-fontes', 'https://fonts.googleapis.com/css2?family=Changa+One&family=Noto+Sans+SC:wght@900&display=swap', array(), null);
+    wp_enqueue_style('painel-rh-fontes', 'https://fonts.googleapis.com/css2?family=Changa+One&family=Noto+Sans+SC:wght@900&family=Telex&display=swap', array(), null);
     wp_enqueue_style('painel-rh', PAINEL_RH_URL . 'assets/painel-rh.css', array('painel-rh-fontes'), PAINEL_RH_VERSAO);
     wp_enqueue_script('painel-rh', PAINEL_RH_URL . 'assets/painel-rh.js', array(), PAINEL_RH_VERSAO, true);
     wp_add_inline_script('painel-rh', 'window.PAINEL_RH = ' . wp_json_encode(array(
