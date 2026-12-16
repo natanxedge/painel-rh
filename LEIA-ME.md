@@ -41,7 +41,10 @@ Cartões da aba Painel, uma tela por aba com busca, **Editar** e **+ Novo** com 
 
 ## Como fazer mudanças
 1. Cada mudança é feita num **pull request**, nunca direto na `main`. Teste e só então faça o merge.
-2. Toda mudança ganha uma linha no `CHANGELOG.md`.
+2. Toda mudança ganha uma **versão nova** (SemVer `MAIOR.MENOR.CORREÇÃO`, regras no topo do `CHANGELOG.md`):
+   - uma seção `## [X.Y.Z] - data` no `CHANGELOG.md` com o que mudou;
+   - o mesmo número em `versao` no `js/config.json` (aparece no rodapé do painel);
+   - depois do merge, uma tag `vX.Y.Z` no commit de merge e uma release no GitHub com o texto do CHANGELOG.
 3. Mudanças só visuais mexem em `index.html` e `js/`: o GitHub Pages atualiza sozinho depois do merge.
 4. Se a mudança alterar `apps-script/Code.gs` (marcada com **[API]** no CHANGELOG e no pull request), depois do merge:
    cole o `Code.gs` novo no Apps Script e faça **Implantar > Gerenciar implantações > lápis > Nova versão > Implantar**.

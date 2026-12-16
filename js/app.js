@@ -10,6 +10,7 @@ async function carregarConfig() {
     const r = await fetch("js/config.json", { cache: "no-cache" });
     if (!r.ok) throw new Error("Não foi possível ler js/config.json");
     CONFIG = await r.json();
+    if (CONFIG.versao) $("versao").textContent = "Fang v" + CONFIG.versao;
 }
 
 function sair(msg) {
