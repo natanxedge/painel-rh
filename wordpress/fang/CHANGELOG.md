@@ -7,6 +7,11 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao-tema.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.5.0 (2026-12-16)
+- O tema configura a página inicial sozinho: ao ativar ou atualizar, se o site ainda mostra posts, cria a página "Início" e a
+  escolhe como página inicial estática. Com o plugin Painel de RH 1.4.0+, usa a página do plugin (com o `[painel_rh_inicio]`).
+- A página inicial não repete o `[painel_rh_inicio]` da página: o tema desenha o login, o painel ou as provas com o visual dele.
+
 ## 1.4.0 (2026-12-16)
 - A página inicial muda conforme quem está vendo (feita para ser uma página estática, em Configurações > Leitura):
   - sem login: só o logo e o cartão de login (e o texto da página estática, se tiver), sem a lista de posts;

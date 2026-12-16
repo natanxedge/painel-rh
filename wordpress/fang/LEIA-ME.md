@@ -13,8 +13,9 @@ Crie uma página com o shortcode `[painel_rh]` (plugin Painel de RH) e escolha o
 O painel ocupa toda a largura da página, abaixo do topo do tema. Numa página com o modelo padrão ele também funciona, dentro da caixa branca.
 
 ## Página inicial (tema 1.4.0+)
-Use uma página estática como inicial: crie uma página (ex.: "Início", pode ficar sem texto) e escolha-a em
-**Configurações > Leitura > Sua página inicial exibe > Uma página estática**. A página inicial (`front-page.php`) mostra:
+A página inicial é uma página estática. Ao ativar ou atualizar o tema (ou o plugin Painel de RH 1.4.0+), se o site ainda mostra posts,
+a página **Início** é criada e escolhida sozinha em Configurações > Leitura. Se já houver uma página estática escolhida, ela é mantida.
+A página inicial (`front-page.php`) mostra:
 - **sem login**: o logo e o **cartão de login** (CPF e senha). Senha errada volta para a página inicial com o aviso. O texto da página, se tiver, aparece abaixo;
 - **Administrador e Analista de RH**: o **Painel de RH** inteiro, com as abas no topo do tema (não precisa de outra página com o `[painel_rh]`);
 - **Funcionário**: "Olá, nome" e as **Minhas provas** (plugin Painel de RH 1.3.0+);

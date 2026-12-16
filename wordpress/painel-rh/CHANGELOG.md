@@ -7,6 +7,15 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.4.0 (2026-12-16)
+- **Página inicial automática**: ao ativar ou atualizar, se o site ainda mostra posts na página inicial, o plugin cria a página
+  "Início" com o shortcode `[painel_rh_inicio]` e a escolhe como página inicial estática (Configurações > Leitura).
+  Se o site já tem uma página estática escolhida, nada muda.
+- Shortcode **`[painel_rh_inicio]`**, que funciona com qualquer tema: cartão de login para quem não entrou (senha errada volta
+  para a mesma página com o aviso), Painel de RH para Administrador e Analista de RH, "Olá, nome" e Minhas provas para o Funcionário.
+  Com o tema Fang 1.5.0+, a página inicial é desenhada pelo tema.
+- Os links "Painel de RH" levam para a página inicial quando ela tem o `[painel_rh_inicio]`.
+
 ## 1.3.0 (2026-12-16)
 - Perfis novos: **Funcionário** (entra no site e vê só as próprias provas; não vê a barra do WordPress nem entra no WP Admin)
   e **Analista de RH** (usa o Painel de RH no site e no WP Admin, sem ser administrador). Criados sozinhos ao ativar ou atualizar.

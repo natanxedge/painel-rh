@@ -1,6 +1,7 @@
 <?php
 /**
- * Página inicial (use uma página estática em Configurações > Leitura > "Sua página inicial exibe").
+ * Página inicial. Ao ativar ou atualizar o tema, ele cria a página "Início" e a escolhe como página inicial estática
+ * (Configurações > Leitura), se o site ainda mostra posts. Com o plugin Painel de RH 1.4.0+, quem faz isso é o plugin.
  *
  * Sem login: só o logo e o cartão de login (CPF e senha).
  * Com login, o conteúdo depende do perfil (plugin Painel de RH 1.3.0+):
@@ -40,7 +41,7 @@ elseif ($fang_modo === 'provas') : ?>
     // Texto da página estática (só quem não entrou ou perfis sem painel/provas)
     if (is_page()) :
         while (have_posts()) : the_post();
-            if (trim((string) get_the_content()) === '' || has_shortcode((string) get_the_content(), 'painel_rh')) {
+            if (trim((string) get_the_content()) === '' || has_shortcode((string) get_the_content(), 'painel_rh') || has_shortcode((string) get_the_content(), 'painel_rh_inicio')) {
                 continue;
             } ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class('artigo mt-8'); ?>>
