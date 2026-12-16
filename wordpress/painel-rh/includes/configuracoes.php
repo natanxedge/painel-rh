@@ -80,6 +80,9 @@ function painel_rh_tela_configuracoes() {
     <div class="wrap">
         <h1>Painel de RH</h1>
         <p>
+            Usuários dos funcionários: <a href="<?php echo esc_url(admin_url('users.php?page=painel-rh-usuarios')); ?>">Usuários &gt; Criar pela planilha</a>.
+        </p>
+        <p>
             O painel aparece no menu <a href="<?php echo esc_url($pagina_admin); ?>"><strong>Painel de RH</strong></a> do WP Admin
             e em qualquer página onde você colocar o shortcode <code>[painel_rh]</code>.
             Só usuários logados com um dos perfis marcados abaixo conseguem ver.
@@ -129,7 +132,10 @@ function painel_rh_tela_configuracoes() {
                     <td>
                         <fieldset>
                             <?php foreach (wp_roles()->get_names() as $perfil => $rotulo) :
-                                $admin = $perfil === 'administrator'; ?>
+                                if ($perfil === 'funcionario') {
+                                    continue; // Funcionário vê só as próprias provas, nunca o painel
+                                }
+                                $admin = in_array($perfil, array('administrator', 'analista_rh'), true); ?>
                                 <label style="display:block;margin-bottom:4px">
                                     <input type="checkbox" name="<?php echo esc_attr($nome); ?>[perfis][]" value="<?php echo esc_attr($perfil); ?>"
                                         <?php checked($admin || in_array($perfil, (array) $op['perfis'], true)); ?> <?php disabled($admin); ?>>
@@ -138,7 +144,8 @@ function painel_rh_tela_configuracoes() {
                                 </label>
                             <?php endforeach; ?>
                         </fieldset>
-                        <p class="description">Quem tem acesso pode ver e editar os dados da planilha (inclui CPF e telefone).</p>
+                        <p class="description">Quem tem acesso pode ver e editar os dados da planilha (inclui CPF e telefone).
+                            O perfil <strong>Funcionário</strong> não aparece aqui: ele só vê as próprias provas.</p>
                     </td>
                 </tr>
             </table>
