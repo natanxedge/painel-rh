@@ -7,6 +7,11 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao-tema.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.6.0 (2026-12-16)
+- **Login dentro do tema**: a tela `wp-login.php` e os links de login (Entrar, acesso ao WP Admin sem login) levam ao cartão de login
+  da página inicial, com topo, visual e rodapé do tema; depois de entrar, a pessoa vai para onde queria ir.
+- **Troca de senha dentro do tema** (primeiro acesso e "Trocar senha"), na página inicial, com o plugin Painel de RH 1.5.0+.
+
 ## 1.5.0 (2026-12-16)
 - O tema configura a página inicial sozinho: ao ativar ou atualizar, se o site ainda mostra posts, cria a página "Início" e a
   escolhe como página inicial estática. Com o plugin Painel de RH 1.4.0+, usa a página do plugin (com o `[painel_rh_inicio]`).

@@ -20,6 +20,8 @@ add_action('after_setup_theme', function () {
     add_theme_support('wp-block-styles');
     add_theme_support('html5', array('search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets'));
     add_theme_support('editor-styles');
+    // Login e troca de senha dentro do tema, na página inicial (o plugin Painel de RH 1.5.0+ usa isso)
+    add_theme_support('painel-rh-login');
     add_editor_style(array('assets/css/tema.css'));
 
     register_nav_menus(array(
@@ -249,7 +251,7 @@ function fang_cartao_acesso() {
             <p class="texto-apoio mb-4"><?php esc_html_e('Use o seu CPF (só números) e a sua senha.', 'fang'); ?></p>
             <?php
             wp_login_form(array(
-                'redirect'       => home_url('/'),
+                'redirect'       => fang_destino_login(),
                 'form_id'        => 'fang-login',
                 'label_username' => __('CPF', 'fang'),
                 'label_password' => __('Senha', 'fang'),
@@ -282,6 +284,46 @@ function fang_cartao_acesso() {
     </div>
     <?php
 }
+
+/** Para onde ir depois de entrar: o redirect_to da URL (se for do site) ou a página inicial. */
+function fang_destino_login() {
+    if (function_exists('painel_rh_destino_login')) {
+        return painel_rh_destino_login(home_url('/'));
+    }
+    return !empty($_GET['redirect_to']) ? wp_validate_redirect(wp_unslash($_GET['redirect_to']), home_url('/')) : home_url('/');
+}
+
+/*
+ * Login dentro do tema: links de login e a tela wp-login.php levam ao cartão da página inicial.
+ * Com o plugin Painel de RH 1.5.0+ quem faz isso é o plugin; o tema só faz quando o plugin não está ativo.
+ * O envio do formulário, a saída e "esqueci a senha" continuam no WordPress, que devolve a pessoa para o site.
+ */
+add_filter('login_url', function ($url, $redirect) {
+    if (function_exists('painel_rh_login_no_site')) {
+        return $url;
+    }
+    $destino = $redirect ? add_query_arg('redirect_to', rawurlencode($redirect), home_url('/')) : home_url('/');
+    return $destino . '#entrar';
+}, 10, 2);
+
+add_action('login_init', function () {
+    if (function_exists('painel_rh_login_no_site') || $_SERVER['REQUEST_METHOD'] !== 'GET' || !empty($_REQUEST['interim-login'])) {
+        return;
+    }
+    $acao = isset($_REQUEST['action']) ? sanitize_key($_REQUEST['action']) : 'login';
+    if ($acao !== 'login' && $acao !== '') {
+        return;
+    }
+    $args = array();
+    if (!empty($_GET['redirect_to'])) {
+        $args['redirect_to'] = rawurlencode(wp_unslash($_GET['redirect_to']));
+    }
+    if (isset($_GET['loggedout'])) {
+        $args['loggedout'] = '1';
+    }
+    wp_safe_redirect(add_query_arg($args, home_url('/')) . '#entrar');
+    exit;
+});
 
 // O formulário da página inicial marca a origem: se a senha estiver errada, volta para lá com o aviso.
 add_filter('login_form_bottom', function ($html, $args) {

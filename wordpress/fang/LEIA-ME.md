@@ -21,6 +21,9 @@ A página inicial (`front-page.php`) mostra:
 - **Funcionário**: "Olá, nome" e as **Minhas provas** (plugin Painel de RH 1.3.0+);
 - outros perfis: cartão de boas-vindas com Trocar senha e Sair.
 
+**Login e troca de senha dentro do tema (1.6.0+)**: a tela `wp-login.php` e os links de login levam ao cartão de login da página inicial,
+e a troca de senha (inclusive a obrigatória do primeiro acesso, com o plugin 1.5.0+) aparece na página inicial, com o visual do tema.
+
 ## Integração com o plugin (Painel de RH 1.2.0+)
 Na página com o `[painel_rh]`:
 - as abas do painel (Início do RH, Colaboradores, Desligamentos…, Configurações) aparecem no topo do tema, na mesma linha e logo à esquerda do menu principal, como parte dele (em telas menores que 1280px, dentro do menu sanduíche);

@@ -7,6 +7,13 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.5.0 (2026-12-16)
+- **Login dentro do site**: com o tema Fang 1.6.0+ (ou a página inicial com `[painel_rh_inicio]`), a tela de login do WordPress
+  (`wp-login.php`) e os links de login levam ao cartão de login da página inicial, guardando para onde a pessoa queria ir.
+  Sair volta para a página inicial. O envio do formulário e "esqueci a senha" continuam no WordPress.
+- **Troca de senha dentro do site** (`/?trocar_senha=1`), inclusive a obrigatória do primeiro acesso, com o visual do tema.
+  Sem tema compatível nem página inicial do plugin, segue na tela do WordPress como antes.
+
 ## 1.4.0 (2026-12-16)
 - **Página inicial automática**: ao ativar ou atualizar, se o site ainda mostra posts na página inicial, o plugin cria a página
   "Início" com o shortcode `[painel_rh_inicio]` e a escolhe como página inicial estática (Configurações > Leitura).
