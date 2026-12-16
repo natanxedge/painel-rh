@@ -6,10 +6,16 @@ Para cada seção "## [X.Y.Z] - data" do CHANGELOG:
 - senão, se X.Y.Z é a versão atual de js/config.json, usa o commit atual;
 - cria a release com o texto da seção. A versão de config.json fica marcada como a mais recente.
 """
-import json, os, re, subprocess
+import json, os, re, subprocess, time
 
-def sh(*args, check=True):
-    return subprocess.run(args, check=check, capture_output=True, text=True).stdout.strip()
+def sh(*args, tentativas=3):
+    for i in range(tentativas):
+        r = subprocess.run(args, capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stdout.strip()
+        if i == tentativas - 1:
+            raise SystemExit(f"Falhou: {' '.join(args[:3])}…\n{r.stderr}")
+        time.sleep(3)
 
 changelog = open("CHANGELOG.md", encoding="utf-8").read()
 atual = json.load(open("js/config.json", encoding="utf-8")).get("versao")

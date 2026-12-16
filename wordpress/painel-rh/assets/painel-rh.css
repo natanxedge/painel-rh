@@ -1,0 +1,223 @@
+/* =============================================
+   PAINEL DE RH (WordPress)
+   Todas as classes começam com "prh-" para não misturar com o tema nem com o WP Admin.
+   Para mudar as cores do painel inteiro, edite as variáveis abaixo.
+   ============================================= */
+
+.prh, .prh-menu {
+    /* Cores da marca Fang */
+    --prh-fang: #ff8c00;          /* cor principal */
+    --prh-fang-escuro: #c96f00;   /* mesmo laranja mais fechado, para texto pequeno */
+    --prh-fang-claro: #fff4e5;    /* fundo de realce */
+    --prh-fang-vermelho: #ff0000; /* só no degradê do 方 do logo */
+    --prh-fundo: #f1f5f9;
+    --prh-texto: #1e293b;
+    --prh-apoio: #64748b;
+    --prh-borda: #e2e8f0;
+    --prh-borda-campo: #cbd5e1;
+    --prh-zebra: #f8fafc;
+    --prh-raio: 12px;
+    /* Fontes: Changa One (principal: títulos, botões, abas, cabeçalho da tabela) e Telex (secundária: textos) */
+    --prh-fonte-titulo: "Changa One", system-ui, sans-serif;
+    --prh-fonte: Telex, system-ui, sans-serif;
+}
+
+.prh {
+    background: var(--prh-fundo);
+    color: var(--prh-texto);
+    font-family: var(--prh-fonte);
+    font-size: 14px;
+    line-height: 1.45;
+    border-radius: var(--prh-raio);
+    text-align: left;
+}
+.prh *, .prh *::before, .prh *::after, .prh-menu * { box-sizing: border-box; }
+.prh.prh-no-admin { margin-top: 12px; margin-right: 8px; }
+.prh-escondido { display: none !important; }
+html.prh-sem-rolagem { overflow: hidden; }
+
+/* ---------- textos ---------- */
+/* Changa One tem um só peso: títulos usam peso normal para não engrossar artificialmente */
+.prh .prh-fonte-titulo, .prh .prh-titulo, .prh .prh-btn, .prh .prh-cartao-titulo,
+.prh .prh-tabela th, .prh .prh-modal-titulo { font-family: var(--prh-fonte-titulo); font-weight: 400; letter-spacing: .025em; }
+.prh .prh-fonte-texto { font-family: var(--prh-fonte); }
+.prh .prh-titulo { margin: 0 auto 0 0; font-size: 24px; color: var(--prh-texto); line-height: 1.3; }
+.prh .prh-vazio { margin: 0; padding: 48px 16px; text-align: center; color: var(--prh-apoio); }
+.prh .prh-contador { margin: 0 0 8px; font-size: 12px; color: var(--prh-apoio); }
+.prh .prh-erro { background: #fff; border: 1px solid #fecaca; border-radius: var(--prh-raio); padding: 20px; color: #991b1b; }
+.prh .prh-erro p { margin: 6px 0 10px; }
+.prh .prh-erro a { color: var(--prh-fang-escuro); }
+
+/* ---------- cor principal Fang: #ff8c00 ---------- */
+.prh .prh-bg-fang    { background-color: var(--prh-fang); }
+.prh .prh-texto-fang { color: var(--prh-fang); }
+.prh .prh-borda-fang { border: 1px solid var(--prh-fang); }
+
+/* ---------- cabeçalho ---------- */
+/* Vidro fosco: fundo branco translúcido + desfoque do que passa por baixo. Fica preso no topo ao rolar
+   (abaixo da barra preta do WordPress, quando ela aparece). */
+.prh .prh-topo {
+    position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 30;
+    background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
+    border-bottom: 1px solid rgba(255,255,255,.6); box-shadow: 0 1px 2px rgba(15,23,42,.05); color: var(--prh-texto);
+    border-radius: var(--prh-raio) var(--prh-raio) 0 0;
+    padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+}
+.prh .prh-marca { background: none; border: 0; padding: 0; margin: 0; color: var(--prh-texto); font: 400 18px/1.3 var(--prh-fonte-titulo); cursor: pointer; text-transform: none; letter-spacing: normal; box-shadow: none; }
+.prh .prh-marca { display: inline-flex; align-items: center; gap: 12px; }
+
+/* ---------- logo Fang ---------- */
+.prh .prh-logo {
+    display: inline-flex; align-items: center; gap: .14em; font-size: 26px; line-height: 1;
+}
+.prh .prh-logo-simbolo {
+    font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 1em; line-height: 1;
+    background-image: linear-gradient(135deg, var(--prh-fang-vermelho), var(--prh-fang)); -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.prh .prh-logo-nome { font-family: "Changa One", sans-serif; font-size: 1em; line-height: 1; color: #000; }
+.prh .prh-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+/* Menu do topo: em linha no computador; no celular vira menu sanduíche */
+.prh .prh-menu-topo { display: flex; flex: 1; align-items: center; gap: 8px; }
+.prh .prh-btn-sanduiche {
+    display: none; margin: 0 0 0 auto; padding: 0; width: 40px; height: 40px; align-items: center; justify-content: center;
+    border: 0; border-radius: 6px; background: transparent; color: #334155; cursor: pointer; box-shadow: none; min-height: 0;
+}
+.prh .prh-btn-sanduiche:hover { background: rgba(255,255,255,.7); }
+.prh .prh-btn-sanduiche:focus:not(:focus-visible) { outline: none; }
+.prh .prh-btn-sanduiche .prh-icone-fechar,
+.prh .prh-btn-sanduiche[aria-expanded="true"] .prh-icone-abrir { display: none; }
+.prh .prh-btn-sanduiche[aria-expanded="true"] .prh-icone-fechar { display: inline; }
+.prh .prh-ajustes { margin-left: auto; }
+.prh .prh-conteudo { padding: 16px; }
+
+/* ---------- botões ---------- */
+.prh .prh-btn, .prh-menu .prh-menu-item {
+    text-transform: none; box-shadow: none;
+    min-height: 0; margin: 0; text-decoration: none; text-shadow: none;
+}
+.prh .prh-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    border-radius: 6px; border: 1px solid transparent; padding: 8px 16px;
+    font-size: 14px; font-weight: 400; line-height: 1.3; cursor: pointer; transition: background .15s, color .15s;
+}
+.prh .prh-btn:disabled { opacity: .5; cursor: default; }
+.prh .prh-btn:focus-visible { outline: 2px solid #fdba74; outline-offset: 2px; }
+.prh .prh-btn-primario { background: var(--prh-fang); color: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.1); }
+.prh .prh-btn-primario:hover:not(:disabled) { background: var(--prh-fang-escuro); color: #fff; box-shadow: 0 2px 6px rgba(15,23,42,.15); }
+.prh .prh-btn-secundario { background: #fff; border-color: var(--prh-fang-escuro); color: var(--prh-fang-escuro); }
+.prh .prh-btn-secundario:hover { background: var(--prh-fang-claro); color: var(--prh-fang-escuro); }
+.prh .prh-btn-nav { background: transparent; border-color: transparent; color: #334155; padding: 4px 12px; }
+.prh .prh-btn-nav:hover { background: rgba(255,255,255,.7); border-color: var(--prh-borda); color: #334155; }
+.prh .prh-btn-nav.prh-ativo { background: var(--prh-fang); border-color: transparent; color: #fff; box-shadow: 0 1px 2px rgba(15,23,42,.1); }
+.prh .prh-btn-pequeno { padding: 4px 8px; font-size: 12px; }
+
+/* ---------- campos ---------- */
+.prh .prh-campo {
+    width: 100%; max-width: none; margin: 0; border-radius: 6px; border: 1px solid var(--prh-borda-campo);
+    background: #fff; color: var(--prh-texto); padding: 8px 12px; font: 14px/1.4 var(--prh-fonte); box-shadow: none; min-height: 0;
+}
+.prh .prh-campo:focus { outline: none; border-color: var(--prh-fang); box-shadow: 0 0 0 3px rgba(255,140,0,.4); }
+.prh .prh-campo-fixo { background: var(--prh-fundo); color: var(--prh-apoio); }
+.prh .prh-rotulo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--prh-apoio); margin: 0; font-weight: 400; }
+.prh .prh-busca { width: 288px; max-width: 100%; }
+
+/* ---------- cartões da tela inicial ---------- */
+.prh .prh-cartoes { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.prh .prh-cartao {
+    display: flex; flex-direction: column; align-items: flex-start; text-align: left; width: 100%;
+    background: #fff; border: 1px solid var(--prh-borda); border-radius: var(--prh-raio); padding: 20px; margin: 0;
+    cursor: pointer; transition: border-color .15s, box-shadow .15s; font-family: var(--prh-fonte); text-transform: none; color: var(--prh-texto);
+}
+.prh .prh-cartao:hover, .prh .prh-cartao:focus-visible { border-color: var(--prh-fang); box-shadow: 0 2px 8px rgba(15,23,42,.1); background: #fff; }
+.prh .prh-cartao-titulo { font-size: 18px; color: var(--prh-fang-escuro); margin-bottom: 4px; }
+.prh .prh-cartao-texto { font-size: 14px; color: var(--prh-apoio); }
+
+/* ---------- tabela ---------- */
+.prh .prh-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; }
+.prh .prh-tabela-caixa {
+    background: #fff; border: 1px solid var(--prh-borda); border-radius: var(--prh-raio);
+    box-shadow: 0 1px 2px rgba(15,23,42,.05); overflow: auto; max-height: calc(100vh - 240px);
+}
+.prh .prh-tabela { min-width: 100%; width: auto; border-collapse: collapse; border: 0; margin: 0; font-size: 14px; background: #fff; table-layout: auto; }
+.prh .prh-tabela thead { position: sticky; top: 0; z-index: 2; background: var(--prh-fang); }
+.prh .prh-tabela th {
+    background: transparent; color: #fff; padding: 10px 12px; text-align: left; font-size: 14px;
+    text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; border: 0; border-left: 1px solid rgba(255,255,255,.1);
+}
+.prh .prh-tabela td {
+    padding: 8px 12px; white-space: nowrap; max-width: 320px; border: 0; border-left: 1px solid #f1f5f9;
+    border-top: 1px solid #f1f5f9; background: #fff; vertical-align: middle; color: var(--prh-texto);
+}
+.prh .prh-tabela tbody tr:nth-child(even) td { background: var(--prh-zebra); }
+.prh .prh-tabela tbody tr:hover td { background: var(--prh-fang-claro); }
+.prh .prh-tabela .prh-col-acoes { position: sticky; left: 0; z-index: 1; width: 1px; padding: 4px 8px; border-left: 0; }
+.prh .prh-tabela th.prh-col-acoes { z-index: 3; background: var(--prh-fang); }
+.prh .prh-truncar { overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- etiquetas e contatos ---------- */
+.prh .prh-badge { display: inline-block; border-radius: 999px; padding: 2px 8px; font-size: 12px; }
+.prh .prh-badge-neutro { background: #f1f5f9; color: #334155; }
+.prh .prh-badge-alerta { background: #fef3c7; color: #92400e; }
+.prh .prh-badge-ok { background: #dcfce7; color: #166534; }
+.prh .prh-lista { display: flex; flex-wrap: wrap; gap: 4px; }
+.prh .prh-chip-whats {
+    display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; background: #f0fdf4; color: #166534;
+    border: 1px solid #bbf7d0; padding: 2px 8px; font-size: 12px; text-decoration: none; box-shadow: none;
+}
+.prh .prh-chip-whats:hover { background: #dcfce7; color: #166534; }
+.prh .prh-link-email {
+    display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; margin: 0;
+    color: var(--prh-fang-escuro); cursor: pointer; font: inherit; text-transform: none; box-shadow: none; min-height: 0;
+}
+.prh .prh-link-email:hover { text-decoration: underline; background: none; color: var(--prh-fang-escuro); }
+.prh .prh-seta { font-size: 11px; }
+
+/* ---------- menu suspenso (fica no <body>) ---------- */
+.prh-menu {
+    position: fixed; z-index: 100002; min-width: 176px; border-radius: 8px; border: 1px solid var(--prh-borda);
+    background: #fff; padding: 4px 0; box-shadow: 0 10px 25px rgba(15,23,42,.15); font-family: var(--prh-fonte);
+}
+.prh-menu .prh-menu-item {
+    display: block; width: 100%; text-align: left; padding: 8px 16px; font-size: 14px; line-height: 1.3;
+    color: var(--prh-texto); background: none; border: 0; border-radius: 0; cursor: pointer; font-family: inherit;
+}
+.prh-menu .prh-menu-item:hover, .prh-menu .prh-menu-item:focus { background: #f1f5f9; color: var(--prh-texto); }
+
+/* ---------- janela do formulário ---------- */
+.prh .prh-modal {
+    position: fixed; inset: 0; z-index: 100000; background: rgba(0,0,0,.4);
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.prh .prh-modal-caixa {
+    background: #fff; border-radius: var(--prh-raio); box-shadow: 0 20px 40px rgba(15,23,42,.25);
+    width: 100%; max-width: 768px; max-height: 90vh; display: flex; flex-direction: column; margin: 0;
+}
+.prh .prh-modal-titulo { font-size: 20px; margin: 0; padding: 20px 24px 12px; color: var(--prh-texto); }
+.prh .prh-modal-campos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; padding: 0 24px; overflow-y: auto; }
+.prh .prh-largo { grid-column: 1 / -1; }
+.prh .prh-modal-rodape { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px; border-top: 1px solid var(--prh-borda); margin-top: 16px; }
+
+/* ---------- aviso flutuante ---------- */
+.prh .prh-aviso {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 100001;
+    border-radius: 8px; padding: 8px 16px; font-size: 14px; color: #fff; background: #1e293b; box-shadow: 0 10px 25px rgba(15,23,42,.2);
+}
+.prh .prh-aviso-erro { background: #b91c1c; }
+.prh-oculto-copia { position: fixed; opacity: 0; }
+
+/* ---------- avisos do shortcode ---------- */
+.prh-aviso-acesso { padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
+
+/* ---------- celular ---------- */
+@media (max-width: 767px) {
+    .prh .prh-btn-sanduiche { display: inline-flex; }
+    .prh .prh-menu-topo { display: none; width: 100%; flex: none; flex-direction: column; align-items: stretch; padding-bottom: 8px; }
+    .prh .prh-menu-topo.prh-aberto { display: flex; }
+    .prh .prh-nav { flex-direction: column; gap: 4px; }
+    .prh .prh-menu-topo .prh-btn { justify-content: flex-start; }
+}
+@media (max-width: 640px) {
+    .prh .prh-modal-campos { grid-template-columns: 1fr; }
+    .prh .prh-busca { width: 100%; }
+    .prh .prh-ajustes { margin-left: 0; }
+}

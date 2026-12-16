@@ -1,0 +1,28 @@
+{
+    "telas": {
+        "Colaboradores": "Colaboradores",
+        "Desligamentos": "Desligamentos",
+        "Experiencias": "Experiências",
+        "Provas": "Provas",
+        "Resultados": "Resultados"
+    },
+    "cartaoExtra": {
+        "titulo": "Resultados de provas",
+        "descricao": "Consulta e lança notas das provas aplicadas",
+        "tela": "Resultados"
+    },
+    "colunas": {
+        "status": "^(status|resultado|ativo)$|^decis",
+        "telefone": "telefone|celular|whats|fone",
+        "email": "e-?mail",
+        "longo": "observa|descri|motivo|parecer"
+    },
+    "status": {
+        "alerta": "venc|aguard|rascunho|pendente|reprov",
+        "ok": "conclu|ativo|aprovad|efetiv|^sim$"
+    },
+    "whatsapp": {
+        "ddi": "55"
+    },
+    "limiteSugestoes": 25
+}

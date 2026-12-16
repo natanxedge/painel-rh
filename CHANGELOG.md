@@ -9,6 +9,11 @@ Versões no formato [SemVer](https://semver.org/lang/pt-BR/) `MAIOR.MENOR.CORRE�
 Marque com **[API]** quando a mudança exigir colar o `Code.gs` novo e publicar uma nova versão no Apps Script.
 Cada versão tem uma tag `vX.Y.Z` e uma release no GitHub, criadas sozinhas pelo workflow `.github/workflows/releases.yml` depois do merge. A versão atual também fica em `js/config.json` (`versao`) e aparece no rodapé do painel.
 
+## Plugin WordPress
+O plugin (`wordpress/painel-rh`) tem versões próprias, registradas em `wordpress/painel-rh/CHANGELOG.md` e geradas com `wordpress/versao.sh`. Resumo:
+- Plugin WordPress **1.1.0** (`wordpress/painel-rh`): mesmo visual do site (logo Fang, topo em vidro, cor #ff8c00, fontes Changa One e Telex, menu sanduíche, animações GSAP) e versionamento do plugin com `wordpress/versao.sh` e `wordpress/painel-rh/CHANGELOG.md`. (#4)
+- Plugin WordPress **1.0.0** (`wordpress/painel-rh`): painel no WP Admin e no shortcode `[painel_rh]`, URL do Apps Script e chave configuradas em Configurações > Painel de RH, chave guardada só no servidor e acesso por perfil de usuário. O Apps Script não muda. (#4)
+
 ## [1.10.0] - 2026-12-16
 - Versionamento: CHANGELOG organizado por versão, campo `versao` em `js/config.json`, versão exibida no rodapé do painel e workflow que cria tags e releases sozinho a partir do CHANGELOG. (#13)
 
