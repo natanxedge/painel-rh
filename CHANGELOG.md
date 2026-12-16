@@ -17,6 +17,7 @@ O plugin (`wordpress/painel-rh`) tem versões próprias, registradas em `wordpre
 
 ## Tema WordPress
 O tema Fang (`wordpress/fang`) tem versões próprias, registradas em `wordpress/fang/CHANGELOG.md` e geradas com `wordpress/versao-tema.sh`. Resumo:
+- Tema WordPress **1.2.0** (`wordpress/fang`): abas do Painel de RH na mesma linha e à esquerda do menu principal, como parte dele; menu sanduíche até 1279px quando as abas aparecem.
 - Tema WordPress **1.1.0** (`wordpress/fang`): integração com o plugin 1.2.0 (abas do painel no topo do tema, perfil do usuário no topo, painel com o visual e as animações do tema).
 - Tema WordPress **1.0.0** (`wordpress/fang`): visual do painel em todo o site (logo Fang, topo em vidro fixo, menu sanduíche, cor #ff8c00, fontes Changa One e Telex, animações GSAP) e todas as páginas com as larguras padrão do container do Tailwind (640, 768, 1024, 1280 e 1536 px). Convive com o plugin e tem um modelo de página para o `[painel_rh]`.
 
