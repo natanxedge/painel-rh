@@ -11,6 +11,10 @@ includes/opcoes.php      leitura das opções e quem pode acessar
 includes/configuracoes.php  tela Configurações > Painel de RH
 includes/api.php         rota REST que repassa ao Apps Script com a chave
 includes/pagina.php      menu "Painel de RH" no admin e shortcode [painel_rh]
+includes/perfis.php      perfis Funcionário e Analista de RH, bloqueio do WP Admin para o funcionário
+includes/senha.php       troca de senha (obrigatória no primeiro acesso)
+includes/usuarios.php    Usuários > Criar pela planilha
+includes/provas.php      "Minhas provas" ([painel_rh_minhas_provas]) e link para o painel
 assets/painel-rh.js      o painel (telas, tabela, formulário, animações), todo em DOM
 assets/vendor/gsap.min.js  GSAP 3.15.1 para as animações (sem ele, o painel funciona sem animar)
 assets/painel-rh.css     visual do painel (classes prh-, sem Tailwind)
@@ -39,6 +43,23 @@ Outro tema pode fazer o mesmo respondendo ao filtro `painel_rh_tema_script` com 
 `window.FANG` (`painel.menu`: a lista `<ul>` das abas; `menu.fechar()`; `anim`: as animações) e estilizar as classes `prh-*`.
 
 O Apps Script (`apps-script/Code.gs`) **não muda**: o plugin usa a mesma API.
+
+## Perfis e usuários dos funcionários
+O plugin cria dois perfis ao ser ativado ou atualizado:
+- **Funcionário**: entra no site e vê só as próprias provas. Não vê a barra do WordPress nem entra no WP Admin.
+- **Analista de RH**: usa o Painel de RH no site e no menu do WP Admin, sem ser administrador (não instala plugins nem cria usuários).
+
+Para criar os usuários dos funcionários, um administrador vai em **Usuários > Criar pela planilha**, clica em **Ler planilha**,
+confere a lista e clica em **Criar**. A planilha é lida pelo mesmo Apps Script do painel (aba Colaboradores, colunas
+`ID_Colaborador`, `Nome Completo`, `CPF`, `Data Nascimento`, `Email Corporativo` e `Status`).
+- Login: CPF só com números (na tela de entrada também dá para digitar com pontos e traço).
+- Senha inicial: primeiro nome com a inicial maiúscula + `@` + ano de nascimento (ex.: `Maria@1990`).
+- No primeiro acesso a pessoa é obrigada a criar uma senha nova (mínimo de 8 caracteres), porque a inicial é fácil de adivinhar.
+- Quem já tem usuário com o CPF é pulado e a senha não muda. Desligados ficam de fora, a não ser que você marque a opção.
+- Nenhum CPF ou senha fica gravado no plugin nem aparece inteiro na tela.
+
+**Minhas provas**: o shortcode `[painel_rh_minhas_provas]` (e a página inicial do tema Fang 1.3.0+) mostra as provas do funcionário logado.
+As provas ainda não existem; quando existirem, responda ao filtro `painel_rh_provas_do_usuario` (exemplo em `includes/provas.php`).
 
 ## Segurança
 - A chave fica só no servidor. O navegador chama `/wp-json/painel-rh/v1/api`; o WordPress confere se o usuário está logado

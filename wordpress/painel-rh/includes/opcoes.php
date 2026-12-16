@@ -40,12 +40,16 @@ function painel_rh_config_tela() {
     return painel_rh_config_padrao();
 }
 
-/** O usuário atual pode abrir o painel? Administradores sempre podem. */
+/**
+ * O usuário atual pode abrir o painel? Administradores e o perfil "Analista de RH" (capacidade painel_rh_usar)
+ * sempre podem; os outros perfis, se marcados em Configurações > Painel de RH. Quem ainda precisa trocar a senha
+ * do primeiro acesso não pode, até trocar.
+ */
 function painel_rh_usuario_pode() {
-    if (!is_user_logged_in()) {
+    if (!is_user_logged_in() || painel_rh_precisa_trocar_senha()) {
         return false;
     }
-    if (current_user_can('manage_options')) {
+    if (current_user_can('manage_options') || current_user_can('painel_rh_usar')) {
         return true;
     }
     $usuario = wp_get_current_user();

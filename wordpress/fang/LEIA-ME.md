@@ -12,6 +12,14 @@ cor #ff8c00, fontes Changa One e Telex e animações GSAP.
 Crie uma página com o shortcode `[painel_rh]` (plugin Painel de RH) e escolha o modelo **Painel de RH (sem título)**.
 O painel ocupa toda a largura da página, abaixo do topo do tema. Numa página com o modelo padrão ele também funciona, dentro da caixa branca.
 
+## Página inicial e login (tema 1.3.0+)
+A página inicial (`front-page.php`) mostra o logo, a descrição do site e um **cartão de login** (CPF e senha).
+Senha errada volta para a página inicial com o aviso. Quem já entrou vê um cartão de boas-vindas com **Abrir o Painel de RH**
+(Analista de RH e administrador), **Trocar senha** e **Sair**. Abaixo do cartão vem o conteúdo de sempre: a página escolhida
+como inicial em Configurações > Leitura (se tiver texto) ou a lista de posts.
+
+Com o plugin Painel de RH 1.3.0+, o **Funcionário** logado vê as **Minhas provas** logo abaixo do cartão.
+
 ## Integração com o plugin (Painel de RH 1.2.0+)
 Na página com o `[painel_rh]`:
 - as abas do painel (Início do RH, Colaboradores, Desligamentos…, Configurações) aparecem no topo do tema, na mesma linha e logo à esquerda do menu principal, como parte dele (em telas menores que 1280px, dentro do menu sanduíche);

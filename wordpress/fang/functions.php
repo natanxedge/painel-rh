@@ -116,15 +116,119 @@ function fang_perfil() {
             <span class="perfil-seta" aria-hidden="true">▾</span>
         </button>
         <ul id="menuPerfil" class="perfil-menu">
-            <li><a href="<?php echo esc_url(get_edit_profile_url($usuario->ID)); ?>"><?php esc_html_e('Meu perfil', 'fang'); ?></a></li>
+            <?php if (!fang_so_funcionario()) : // funcionário não entra no WP Admin, onde fica "Meu perfil" ?>
+                <li><a href="<?php echo esc_url(get_edit_profile_url($usuario->ID)); ?>"><?php esc_html_e('Meu perfil', 'fang'); ?></a></li>
+            <?php endif; ?>
+            <?php if (fang_pode_painel_rh()) : ?>
+                <li><a href="<?php echo esc_url(painel_rh_link_painel()); ?>"><?php esc_html_e('Painel de RH', 'fang'); ?></a></li>
+            <?php endif; ?>
             <?php if (current_user_can('edit_posts')) : ?>
                 <li><a href="<?php echo esc_url(admin_url()); ?>"><?php esc_html_e('Painel do WordPress', 'fang'); ?></a></li>
+            <?php endif; ?>
+            <?php if (function_exists('painel_rh_url_trocar_senha')) : ?>
+                <li><a href="<?php echo esc_url(painel_rh_url_trocar_senha()); ?>"><?php esc_html_e('Trocar senha', 'fang'); ?></a></li>
             <?php endif; ?>
             <li><a href="<?php echo esc_url(wp_logout_url($voltar)); ?>"><?php esc_html_e('Sair', 'fang'); ?></a></li>
         </ul>
     </div>
     <?php
 }
+
+/** O usuário pode abrir o Painel de RH (plugin 1.3.0+)? */
+function fang_pode_painel_rh() {
+    return function_exists('painel_rh_usuario_pode') && function_exists('painel_rh_link_painel') && painel_rh_usuario_pode();
+}
+
+/** O usuário é só "Funcionário" (plugin 1.3.0+)? */
+function fang_so_funcionario() {
+    return function_exists('painel_rh_so_funcionario') && painel_rh_so_funcionario();
+}
+
+/**
+ * Cartão da página inicial. Sem login: formulário de entrada (CPF e senha). Logado: boas-vindas e atalhos.
+ * Erro de senha volta para a página inicial com o aviso, em vez de ir para a tela de login do WordPress.
+ */
+function fang_cartao_acesso() {
+    $aviso = '';
+    $tipo = 'erro';
+    if (isset($_GET['login']) && $_GET['login'] === 'falhou') {
+        $aviso = __('CPF ou senha incorretos. Confira e tente de novo.', 'fang');
+    } elseif (isset($_GET['senha']) && $_GET['senha'] === 'trocada') {
+        $aviso = __('Senha trocada com sucesso.', 'fang');
+        $tipo = 'ok';
+    } elseif (isset($_GET['loggedout'])) {
+        $aviso = __('Você saiu.', 'fang');
+        $tipo = 'ok';
+    }
+    ?>
+    <div id="entrar" class="cartao-acesso">
+        <?php if ($aviso !== '') : ?>
+            <p class="aviso-acesso aviso-<?php echo esc_attr($tipo); ?>" role="<?php echo $tipo === 'erro' ? 'alert' : 'status'; ?>"><?php echo esc_html($aviso); ?></p>
+        <?php endif; ?>
+
+        <?php if (!is_user_logged_in()) : ?>
+            <h1 class="cartao-acesso-titulo"><?php esc_html_e('Entrar', 'fang'); ?></h1>
+            <p class="texto-apoio mb-4"><?php esc_html_e('Use o seu CPF (só números) e a sua senha.', 'fang'); ?></p>
+            <?php
+            wp_login_form(array(
+                'redirect'       => home_url('/'),
+                'form_id'        => 'fang-login',
+                'label_username' => __('CPF', 'fang'),
+                'label_password' => __('Senha', 'fang'),
+                'label_remember' => __('Manter conectado', 'fang'),
+                'label_log_in'   => __('Entrar', 'fang'),
+                'id_username'    => 'fang-login-usuario',
+                'id_password'    => 'fang-login-senha',
+                'id_remember'    => 'fang-login-lembrar',
+                'id_submit'      => 'fang-login-entrar',
+                'remember'       => true,
+            ));
+            ?>
+            <p class="texto-apoio mt-4"><?php esc_html_e('Esqueceu a senha? Fale com o RH.', 'fang'); ?></p>
+        <?php else :
+            $usuario = wp_get_current_user();
+            $nome = $usuario->first_name !== '' ? $usuario->first_name : $usuario->display_name; ?>
+            <h1 class="cartao-acesso-titulo"><?php printf(esc_html__('Olá, %s!', 'fang'), esc_html($nome)); ?></h1>
+            <p class="texto-apoio mb-4"><?php esc_html_e('Você está conectado.', 'fang'); ?></p>
+            <div class="cartao-acesso-acoes">
+                <?php if (fang_pode_painel_rh()) : ?>
+                    <a class="btn btn-primario" href="<?php echo esc_url(painel_rh_link_painel()); ?>"><?php esc_html_e('Abrir o Painel de RH', 'fang'); ?></a>
+                <?php elseif (current_user_can('painel_rh_ver_provas')) : ?>
+                    <a class="btn btn-primario" href="#minhas-provas-titulo"><?php esc_html_e('Minhas provas', 'fang'); ?></a>
+                <?php endif; ?>
+                <?php if (function_exists('painel_rh_url_trocar_senha')) : ?>
+                    <a class="btn btn-secundario" href="<?php echo esc_url(painel_rh_url_trocar_senha()); ?>"><?php esc_html_e('Trocar senha', 'fang'); ?></a>
+                <?php endif; ?>
+                <a class="btn btn-claro" href="<?php echo esc_url(wp_logout_url(home_url('/'))); ?>"><?php esc_html_e('Sair', 'fang'); ?></a>
+            </div>
+        <?php endif; ?>
+    </div>
+    <?php
+}
+
+// O formulário da página inicial marca a origem: se a senha estiver errada, volta para lá com o aviso.
+add_filter('login_form_bottom', function ($html, $args) {
+    if (($args['form_id'] ?? '') === 'fang-login') {
+        $html .= '<input type="hidden" name="fang_origem" value="inicio">';
+    }
+    return $html;
+}, 10, 2);
+
+add_action('wp_login_failed', function () {
+    if (isset($_POST['fang_origem']) && $_POST['fang_origem'] === 'inicio') {
+        wp_safe_redirect(add_query_arg('login', 'falhou', home_url('/')) . '#entrar');
+        exit;
+    }
+});
+
+// CPF ou senha em branco não chegam a "wp_login_failed": também volta para a página inicial.
+add_filter('authenticate', function ($usuario, $login, $senha) {
+    if (isset($_POST['fang_origem']) && $_POST['fang_origem'] === 'inicio' && ($login === '' || $senha === '')) {
+        wp_safe_redirect(add_query_arg('login', 'falhou', home_url('/')) . '#entrar');
+        exit;
+    }
+    return $usuario;
+}, 99, 3);
 
 /** Data e autor do post. */
 function fang_meta() {
