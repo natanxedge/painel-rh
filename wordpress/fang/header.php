@@ -23,6 +23,9 @@
         </button>
         <nav id="menuTopo" class="menu-topo" aria-label="<?php esc_attr_e('Menu do topo', 'fang'); ?>">
             <?php fang_menu_topo(); ?>
+            <!-- Abas do Painel de RH: o plugin preenche esta lista quando o [painel_rh] está na página -->
+            <ul id="fang-menu-painel" class="menu-topo-nav menu-painel" aria-label="<?php esc_attr_e('Painel de RH', 'fang'); ?>" hidden></ul>
+            <?php fang_perfil(); ?>
         </nav>
     </div>
 </header>

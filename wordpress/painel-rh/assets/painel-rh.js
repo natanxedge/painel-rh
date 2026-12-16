@@ -13,6 +13,8 @@
     if (!PRH || !raiz) return;
 
     const CONFIG = PRH.config;
+    // Com um tema compatível (Fang 1.1.0+), as abas vão para o topo do tema e o visual e as animações vêm dele.
+    const TEMA = PRH.tema && window.FANG && window.FANG.painel && window.FANG.painel.menu ? window.FANG : null;
     const estado = { menu: [], tela: null, dados: null, editando: null };
     const tela$ = {}; // elementos fixos do painel: nav, main, modal, campos, salvar, aviso
 
@@ -104,7 +106,7 @@
     // tudo aparece na hora, sem animação, e o painel continua funcionando.
     // =============================================
 
-    const ANIM = (() => {
+    const ANIM_PROPRIO = (() => {
         const ativo = () => typeof window.gsap !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const LIMITE_LINHAS = 40; // anima só as primeiras linhas da tabela, para não pesar
         const padrao = { duration: 0.35, ease: "power2.out" };
@@ -175,6 +177,8 @@
             }
         };
     })();
+    // Com o tema, as animações são as do site (window.FANG.anim); o que o tema não tiver fica com as do plugin.
+    const ANIM = TEMA && TEMA.anim ? { ...ANIM_PROPRIO, ...TEMA.anim } : ANIM_PROPRIO;
 
     // =============================================
     // COMPONENTES
@@ -262,7 +266,10 @@
                 tela$.btnMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
                 ANIM.menuTopo(tela$.menuTopo, abrir);
             },
-            fechar() { if (tela$.menuTopo) UI.menuTopo.alternar(false); }
+            fechar() {
+                if (TEMA) TEMA.menu.fechar();
+                else if (tela$.menuTopo) UI.menuTopo.alternar(false);
+            }
         },
 
         modal: {
@@ -349,20 +356,8 @@
     // TELAS: estrutura, início, tabela e formulário
     // =============================================
 
-    function montarEstrutura() {
-        tela$.nav = el("nav", { class: "prh-nav", "aria-label": "Telas do Painel de RH" });
-        // Menu do topo: em linha no computador; no celular vira menu sanduíche
-        tela$.menuTopo = el("div", { id: "prh-menu-topo", class: "prh-menu-topo" }, [
-            tela$.nav,
-            PRH.ajustes ? el("a", { class: "prh-btn prh-btn-nav prh-ajustes", href: PRH.ajustes, text: "⚙ Configurações" }) : null
-        ]);
-        tela$.btnMenu = el("button", { type: "button", class: "prh-btn-sanduiche", "aria-label": "Abrir menu",
-            "aria-expanded": "false", "aria-controls": "prh-menu-topo", onclick: () => UI.menuTopo.alternar() });
-        tela$.btnMenu.appendChild(svg("svg", { viewBox: "0 0 24 24", width: 24, height: 24, fill: "none", stroke: "currentColor",
-            "stroke-width": 2, "stroke-linecap": "round", "aria-hidden": "true" }, [
-            svg("path", { class: "prh-icone-abrir", d: "M4 7h16M4 12h16M4 17h16" }),
-            svg("path", { class: "prh-icone-fechar", d: "M6 6l12 12M18 6L6 18" })
-        ]));
+    // Janela do formulário e aviso flutuante (iguais com ou sem o tema)
+    function montarPartesComuns() {
         tela$.main = el("div", { class: "prh-conteudo" });
         tela$.modalTitulo = el("h3", { class: "prh-modal-titulo" });
         tela$.campos = el("div", { class: "prh-modal-campos" });
@@ -379,6 +374,33 @@
         ]);
         tela$.modal = el("div", { class: "prh-modal prh-escondido", role: "dialog", "aria-modal": "true",
             onclick: ev => { if (ev.target === tela$.modal) UI.modal.fechar(); } }, form);
+    }
+
+    // Com o tema: sem topo próprio; as abas vão para o topo do site, junto do menu e do perfil
+    function montarEstruturaTema() {
+        montarPartesComuns();
+        tela$.nav = TEMA.painel.menu;
+        tela$.nav.hidden = false;
+        raiz.classList.add("prh-tema");
+        limpar(raiz).append(tela$.main, tela$.modal, tela$.aviso);
+    }
+
+    function montarEstrutura() {
+        if (TEMA) return montarEstruturaTema();
+        tela$.nav = el("nav", { class: "prh-nav", "aria-label": "Telas do Painel de RH" });
+        // Menu do topo: em linha no computador; no celular vira menu sanduíche
+        tela$.menuTopo = el("div", { id: "prh-menu-topo", class: "prh-menu-topo" }, [
+            tela$.nav,
+            PRH.ajustes ? el("a", { class: "prh-btn prh-btn-nav prh-ajustes", href: PRH.ajustes, text: "⚙ Configurações" }) : null
+        ]);
+        tela$.btnMenu = el("button", { type: "button", class: "prh-btn-sanduiche", "aria-label": "Abrir menu",
+            "aria-expanded": "false", "aria-controls": "prh-menu-topo", onclick: () => UI.menuTopo.alternar() });
+        tela$.btnMenu.appendChild(svg("svg", { viewBox: "0 0 24 24", width: 24, height: 24, fill: "none", stroke: "currentColor",
+            "stroke-width": 2, "stroke-linecap": "round", "aria-hidden": "true" }, [
+            svg("path", { class: "prh-icone-abrir", d: "M4 7h16M4 12h16M4 17h16" }),
+            svg("path", { class: "prh-icone-fechar", d: "M6 6l12 12M18 6L6 18" })
+        ]));
+        montarPartesComuns();
 
         const topo = el("header", { class: "prh-topo" }, [
             el("button", { type: "button", class: "prh-marca", title: "Ir para o início",
@@ -397,8 +419,23 @@
         if (PRH.noAdmin) raiz.classList.add("prh-no-admin");
     }
 
+    // Abas no topo do tema: itens de lista com o mesmo estilo do menu do site
+    function desenharNavTema() {
+        const n = limpar(tela$.nav);
+        const primeira = !desenharNavTema.feito;
+        const item = (texto, ativo, acao, href) => el("li", { class: "menu-item" + (ativo ? " current-menu-item" : "") },
+            el("a", { href: href || "#", text: texto, "aria-current": ativo ? "page" : null,
+                onclick: acao ? ev => { ev.preventDefault(); TEMA.menu.fechar(); acao(); } : null }));
+        n.appendChild(item("Início do RH", estado.tela === null, () => { if (estado.menu.length) telaInicio(); }));
+        Object.keys(CONFIG.telas || {}).forEach(t => n.appendChild(item(nomeTela(t), estado.tela === t, () => abrir(t))));
+        if (PRH.ajustes) n.appendChild(item("⚙ Configurações", false, null, PRH.ajustes));
+        if (primeira && ANIM.itensMenu) ANIM.itensMenu(n.children);
+        desenharNavTema.feito = true;
+    }
+
     function desenharNav() {
         UI.menuTopo.fechar();
+        if (TEMA) return desenharNavTema();
         const n = limpar(tela$.nav);
         Object.keys(CONFIG.telas || {}).forEach(t =>
             n.appendChild(UI.botao(nomeTela(t), () => abrir(t), estado.tela === t ? "navAtivo" : "nav",

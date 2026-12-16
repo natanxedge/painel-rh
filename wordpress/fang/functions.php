@@ -100,6 +100,32 @@ function fang_menu_topo() {
     echo '</ul>';
 }
 
+/** Perfil no topo: foto, nome e menu (editar perfil, painel do WordPress, sair). Sem login, mostra "Entrar". */
+function fang_perfil() {
+    if (!is_user_logged_in()) {
+        printf('<a class="btn btn-claro perfil-entrar" href="%s">%s</a>', esc_url(wp_login_url(get_permalink() ?: home_url('/'))), esc_html__('Entrar', 'fang'));
+        return;
+    }
+    $usuario = wp_get_current_user();
+    $voltar  = is_singular() ? get_permalink() : home_url('/');
+    ?>
+    <div class="perfil">
+        <button type="button" id="btnPerfil" class="perfil-botao" aria-expanded="false" aria-controls="menuPerfil">
+            <?php echo get_avatar($usuario->ID, 56, '', '', array('class' => 'perfil-foto')); ?>
+            <span class="perfil-nome"><?php echo esc_html($usuario->display_name); ?></span>
+            <span class="perfil-seta" aria-hidden="true">▾</span>
+        </button>
+        <ul id="menuPerfil" class="perfil-menu">
+            <li><a href="<?php echo esc_url(get_edit_profile_url($usuario->ID)); ?>"><?php esc_html_e('Meu perfil', 'fang'); ?></a></li>
+            <?php if (current_user_can('edit_posts')) : ?>
+                <li><a href="<?php echo esc_url(admin_url()); ?>"><?php esc_html_e('Painel do WordPress', 'fang'); ?></a></li>
+            <?php endif; ?>
+            <li><a href="<?php echo esc_url(wp_logout_url($voltar)); ?>"><?php esc_html_e('Sair', 'fang'); ?></a></li>
+        </ul>
+    </div>
+    <?php
+}
+
 /** Data e autor do post. */
 function fang_meta() {
     $autor = get_the_author_posts_link();
@@ -117,6 +143,13 @@ add_filter('excerpt_length', function () {
 });
 add_filter('excerpt_more', function () {
     return '…';
+});
+
+// Integração com o plugin Painel de RH (1.2.0 ou mais novo): no site, o plugin deixa de usar o próprio topo,
+// CSS, fontes e GSAP. As abas dele entram no topo do tema (#fang-menu-painel), o visual vem do CSS do tema
+// e as animações vêm de window.FANG.anim (assets/js/tema.js). No WP Admin o plugin continua com o visual próprio.
+add_filter('painel_rh_tema_script', function () {
+    return 'fang';
 });
 
 // O painel do plugin ([painel_rh]) não recebe o estilo de texto dos posts (Tailwind Typography),
