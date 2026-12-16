@@ -145,10 +145,30 @@ function fang_so_funcionario() {
 }
 
 /**
- * Cartão da página inicial. Sem login: formulário de entrada (CPF e senha). Logado: boas-vindas e atalhos.
- * Erro de senha volta para a página inicial com o aviso, em vez de ir para a tela de login do WordPress.
+ * O que a página inicial mostra para o usuário atual:
+ *   "painel" (Administrador e Analista de RH), "provas" (Funcionário) ou "cartao" (sem login e outros perfis).
  */
-function fang_cartao_acesso() {
+function fang_modo_inicio() {
+    if (!is_user_logged_in()) {
+        return 'cartao';
+    }
+    if (fang_pode_painel_rh() && shortcode_exists('painel_rh')) {
+        return 'painel';
+    }
+    if (shortcode_exists('painel_rh_minhas_provas') && current_user_can('painel_rh_ver_provas')) {
+        return 'provas';
+    }
+    return 'cartao';
+}
+
+/** Primeiro nome do usuário logado (ou o nome de exibição). */
+function fang_primeiro_nome() {
+    $usuario = wp_get_current_user();
+    return $usuario->first_name !== '' ? $usuario->first_name : $usuario->display_name;
+}
+
+/** Aviso da página inicial: senha errada, senha trocada ou saiu. */
+function fang_aviso_acesso() {
     $aviso = '';
     $tipo = 'erro';
     if (isset($_GET['login']) && $_GET['login'] === 'falhou') {
@@ -160,11 +180,32 @@ function fang_cartao_acesso() {
         $aviso = __('Você saiu.', 'fang');
         $tipo = 'ok';
     }
+    if ($aviso !== '') {
+        printf('<p class="aviso-acesso aviso-%1$s" role="%2$s">%3$s</p>', esc_attr($tipo), $tipo === 'erro' ? 'alert' : 'status', esc_html($aviso));
+    }
+}
+
+// Página inicial com o painel ou as provas: sem cache de página e fora dos buscadores.
+add_action('template_redirect', function () {
+    if (is_front_page() && is_user_logged_in()) {
+        nocache_headers();
+        add_filter('wp_robots', 'wp_robots_no_robots');
+    }
+});
+
+// O Painel de RH fica na página inicial: os links "Painel de RH" levam para ela.
+add_filter('painel_rh_link_painel', function () {
+    return home_url('/');
+});
+
+/**
+ * Cartão da página inicial. Sem login: formulário de entrada (CPF e senha). Logado: boas-vindas e atalhos.
+ * Erro de senha volta para a página inicial com o aviso, em vez de ir para a tela de login do WordPress.
+ */
+function fang_cartao_acesso() {
     ?>
     <div id="entrar" class="cartao-acesso">
-        <?php if ($aviso !== '') : ?>
-            <p class="aviso-acesso aviso-<?php echo esc_attr($tipo); ?>" role="<?php echo $tipo === 'erro' ? 'alert' : 'status'; ?>"><?php echo esc_html($aviso); ?></p>
-        <?php endif; ?>
+        <?php fang_aviso_acesso(); ?>
 
         <?php if (!is_user_logged_in()) : ?>
             <h1 class="cartao-acesso-titulo"><?php esc_html_e('Entrar', 'fang'); ?></h1>
@@ -186,9 +227,8 @@ function fang_cartao_acesso() {
             ?>
             <p class="texto-apoio mt-4"><?php esc_html_e('Esqueceu a senha? Fale com o RH.', 'fang'); ?></p>
         <?php else :
-            $usuario = wp_get_current_user();
-            $nome = $usuario->first_name !== '' ? $usuario->first_name : $usuario->display_name; ?>
-            <h1 class="cartao-acesso-titulo"><?php printf(esc_html__('Olá, %s!', 'fang'), esc_html($nome)); ?></h1>
+            ?>
+            <h1 class="cartao-acesso-titulo"><?php printf(esc_html__('Olá, %s!', 'fang'), esc_html(fang_primeiro_nome())); ?></h1>
             <p class="texto-apoio mb-4"><?php esc_html_e('Você está conectado.', 'fang'); ?></p>
             <div class="cartao-acesso-acoes">
                 <?php if (fang_pode_painel_rh()) : ?>

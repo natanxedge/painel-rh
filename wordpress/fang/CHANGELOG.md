@@ -7,6 +7,15 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao-tema.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.4.0 (2026-12-16)
+- A página inicial muda conforme quem está vendo (feita para ser uma página estática, em Configurações > Leitura):
+  - sem login: só o logo e o cartão de login (e o texto da página estática, se tiver), sem a lista de posts;
+  - Administrador e Analista de RH: o Painel de RH inteiro, com as abas no topo do tema;
+  - Funcionário: "Olá, nome" e as Minhas provas;
+  - outros perfis: cartão de boas-vindas.
+- Os links "Painel de RH" (perfil no topo) levam para a página inicial.
+- Página inicial de quem está logado sai sem cache e fora dos buscadores.
+
 ## 1.3.0 (2026-12-16)
 - Página inicial com **cartão de login** (CPF e senha). Senha errada volta para a página inicial com o aviso.
   Quem já entrou vê um cartão de boas-vindas com Abrir o Painel de RH (Analista de RH e administrador), Trocar senha e Sair.

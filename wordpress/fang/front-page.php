@@ -1,50 +1,53 @@
 <?php
 /**
- * Página inicial: cartão de login (ou de boas-vindas, para quem já entrou) e, abaixo, o conteúdo de sempre
- * (a página escolhida como inicial em Configurações > Leitura, ou a lista de posts).
- * O funcionário logado vê aqui as próprias provas (plugin Painel de RH 1.3.0+).
+ * Página inicial (use uma página estática em Configurações > Leitura > "Sua página inicial exibe").
+ *
+ * Sem login: só o logo e o cartão de login (CPF e senha).
+ * Com login, o conteúdo depende do perfil (plugin Painel de RH 1.3.0+):
+ *   - Administrador e Analista de RH: o Painel de RH inteiro, com as abas no topo do tema;
+ *   - Funcionário: "Minhas provas";
+ *   - outros perfis: cartão de boas-vindas.
+ * O texto da página estática, se tiver, aparece abaixo do cartão de login.
+ * Se o site ainda estiver mostrando posts na página inicial, a página funciona igual, sem a lista de posts.
  */
 if (!defined('ABSPATH')) { exit; }
 get_header();
 
-$fang_logado = is_user_logged_in();
-?>
-<section class="inicio" aria-label="<?php esc_attr_e('Acesso', 'fang'); ?>">
-    <div class="inicio-texto">
-        <?php fang_logo('entrada'); ?>
-        <?php if (get_bloginfo('description')) : ?>
-            <p class="inicio-descricao"><?php bloginfo('description'); ?></p>
-        <?php endif; ?>
-    </div>
-    <?php fang_cartao_acesso(); ?>
-</section>
+$fang_modo = fang_modo_inicio();
 
-<?php
-// Funcionário logado: as provas dele logo abaixo do cartão
-if ($fang_logado && shortcode_exists('painel_rh_minhas_provas') && current_user_can('painel_rh_ver_provas')) {
-    echo '<div class="inicio-provas">' . do_shortcode('[painel_rh_minhas_provas]') . '</div>';
-}
+if ($fang_modo === 'painel') :
+    // Painel de RH na página inicial (as abas entram no topo do tema)
+    echo '<div class="inicio-painel">' . do_shortcode('[painel_rh]') . '</div>';
 
-if (is_home()) :
-    // Página inicial mostrando os posts
-    if (have_posts()) : ?>
-        <div class="grade-cartoes mt-8">
-            <?php while (have_posts()) : the_post(); get_template_part('template-parts/cartao'); endwhile; ?>
+elseif ($fang_modo === 'provas') : ?>
+    <section class="inicio-boas-vindas">
+        <?php fang_aviso_acesso(); ?>
+        <h1 class="titulo"><?php printf(esc_html__('Olá, %s!', 'fang'), esc_html(fang_primeiro_nome())); ?></h1>
+    </section>
+    <?php echo do_shortcode('[painel_rh_minhas_provas]'); ?>
+
+<?php else : ?>
+    <section class="inicio" aria-label="<?php esc_attr_e('Acesso', 'fang'); ?>">
+        <div class="inicio-texto">
+            <?php fang_logo('entrada'); ?>
+            <?php if (get_bloginfo('description')) : ?>
+                <p class="inicio-descricao"><?php bloginfo('description'); ?></p>
+            <?php endif; ?>
         </div>
-        <nav class="paginacao" aria-label="<?php esc_attr_e('Páginas', 'fang'); ?>">
-            <?php echo paginate_links(array('prev_text' => '‹', 'next_text' => '›')); ?>
-        </nav>
-    <?php endif;
-else :
-    // Página estática escolhida como inicial: mostra o conteúdo dela, se tiver
-    while (have_posts()) : the_post();
-        if (trim((string) get_the_content()) === '') {
-            continue;
-        } ?>
-        <article id="post-<?php the_ID(); ?>" <?php post_class('artigo mt-8'); ?>>
-            <div class="texto-post"><?php the_content(); ?></div>
-        </article>
-    <?php endwhile;
+        <?php fang_cartao_acesso(); ?>
+    </section>
+    <?php
+    // Texto da página estática (só quem não entrou ou perfis sem painel/provas)
+    if (is_page()) :
+        while (have_posts()) : the_post();
+            if (trim((string) get_the_content()) === '' || has_shortcode((string) get_the_content(), 'painel_rh')) {
+                continue;
+            } ?>
+            <article id="post-<?php the_ID(); ?>" <?php post_class('artigo mt-8'); ?>>
+                <div class="texto-post"><?php the_content(); ?></div>
+            </article>
+        <?php endwhile;
+    endif;
 endif;
 
 get_footer();
