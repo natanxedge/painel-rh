@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de RH</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 min-h-screen">
+
+    <header class="bg-blue-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
+            <h1 id="home" class="text-lg font-semibold cursor-pointer">Painel de RH</h1>
+            <nav id="nav" class="flex flex-wrap gap-2"></nav>
+            <button id="sair" class="hidden ml-auto rounded border border-white/40 px-3 py-1 text-sm hover:bg-white/10">Sair</button>
+        </div>
+    </header>
+
+    <main id="main" class="max-w-7xl mx-auto p-4"></main>
+
+    <!-- Formulário de edição -->
+    <div id="modal" class="hidden fixed inset-0 z-20 bg-black/40 flex items-center justify-center p-4">
+        <form id="frm" class="bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col">
+            <h3 id="modalTitulo" class="text-lg font-semibold px-6 pt-5 pb-3"></h3>
+            <div id="campos" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 px-6 overflow-y-auto"></div>
+            <div class="flex justify-end gap-2 px-6 py-4 border-t mt-4">
+                <button type="button" id="cancelar" class="rounded-md border border-blue-900 text-blue-900 px-4 py-2">Cancelar</button>
+                <button type="submit" id="salvar" class="rounded-md bg-blue-900 text-white px-4 py-2 disabled:opacity-50">Salvar</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="aviso" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 rounded-lg px-4 py-2 text-sm text-white shadow-lg"></div>
+
+    <script src="js/config.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
