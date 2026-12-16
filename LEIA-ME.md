@@ -32,3 +32,10 @@ apps-script/Code.gs vai no Apps Script da planilha (não sobe pro GitHub)
 
 ## O que faz
 Cartões da aba Painel, uma tela por aba com busca, **Editar** e **+ Novo** com ID automático, colunas com fórmula protegidas e copiadas para linhas novas, sugestões de preenchimento e status coloridos.
+
+## Como fazer mudanças
+1. Cada mudança é feita num **pull request**, nunca direto na `main`. Teste e só então faça o merge.
+2. Toda mudança ganha uma linha no `CHANGELOG.md`.
+3. Mudanças só visuais mexem em `index.html` e `js/`: o GitHub Pages atualiza sozinho depois do merge.
+4. Se a mudança alterar `apps-script/Code.gs` (marcada com **[API]** no CHANGELOG e no pull request), depois do merge:
+   cole o `Code.gs` novo no Apps Script e faça **Implantar > Gerenciar implantações > lápis > Nova versão > Implantar**.
