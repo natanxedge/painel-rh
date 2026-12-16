@@ -11,7 +11,8 @@ includes/opcoes.php      leitura das opções e quem pode acessar
 includes/configuracoes.php  tela Configurações > Painel de RH
 includes/api.php         rota REST que repassa ao Apps Script com a chave
 includes/pagina.php      menu "Painel de RH" no admin e shortcode [painel_rh]
-assets/painel-rh.js      o painel (telas, tabela, formulário), todo em DOM
+assets/painel-rh.js      o painel (telas, tabela, formulário, animações), todo em DOM
+assets/vendor/gsap.min.js  GSAP 3.15.1 para as animações (sem ele, o painel funciona sem animar)
 assets/painel-rh.css     visual do painel (classes prh-, sem Tailwind)
 assets/configuracoes.js  botão "Testar conexão"
 uninstall.php            apaga as opções ao excluir o plugin

@@ -6,6 +6,7 @@ Página Tailwind estática + Apps Script como API, igual ao `formaturacontrole`.
 index.html          página e classes de estilo (Tailwind com @apply)
 js/config.json      URL da API, nomes das telas e tipos de coluna
 js/util.js          funções gerais (criar elementos, copiar texto…)
+js/animacoes.js     animações com GSAP (telas, cartões, tabela, janela, menus, avisos)
 js/api.js           chamadas ao Apps Script
 js/ui.js            componentes reaproveitáveis (botão, etiqueta, menu, aviso, janela)
 js/celulas.js       como cada tipo de coluna aparece (status, telefone, email…)

@@ -3,7 +3,7 @@
  * Toda a interface é montada aqui com JavaScript (DOM). O PHP só entrega um <div id="painel-rh">.
  * As chamadas vão para a rota REST do WordPress, que repassa ao Apps Script com a chave.
  *
- * Seções: utilidades → api → componentes → células → telas → início
+ * Seções: utilidades → api → animações → componentes → células → telas → início
  */
 (function () {
     "use strict";
@@ -99,6 +99,84 @@
     };
 
     // =============================================
+    // ANIMAÇÕES (GSAP)
+    // Se o GSAP não carregar, ou se a pessoa pediu "reduzir movimento" no sistema,
+    // tudo aparece na hora, sem animação, e o painel continua funcionando.
+    // =============================================
+
+    const ANIM = (() => {
+        const ativo = () => typeof window.gsap !== "undefined" && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const LIMITE_LINHAS = 40; // anima só as primeiras linhas da tabela, para não pesar
+        const padrao = { duration: 0.35, ease: "power2.out" };
+
+        // Entrada genérica: sobe um pouco e aparece
+        function entrar(alvos, extra = {}) {
+            if (!ativo() || !alvos || alvos.length === 0) return;
+            gsap.from(alvos, { ...padrao, opacity: 0, y: 12, clearProps: "opacity,transform", ...extra });
+        }
+
+        return {
+            // Topo ao carregar o painel
+            topo(topo) {
+                if (!ativo()) return;
+                gsap.from(topo, { ...padrao, y: -20, opacity: 0, clearProps: "opacity,transform" });
+                gsap.from(topo.querySelector(".prh-logo"), { duration: 0.6, ease: "back.out(2)", scale: 0.6, opacity: 0, delay: 0.1, clearProps: "opacity,transform" });
+            },
+
+            // Conteúdo novo na área principal (troca de tela)
+            tela(container) {
+                entrar(container.children, { stagger: 0.06 });
+            },
+
+            // Cartões da tela inicial entrando em cascata
+            cartoes(lista) {
+                entrar(lista, { stagger: 0.05, y: 18, scale: 0.97, duration: 0.4 });
+            },
+
+            // Linhas da tabela (ao abrir e ao filtrar)
+            linhas(tbody) {
+                entrar([...tbody.rows].slice(0, LIMITE_LINHAS), { y: 6, duration: 0.25, stagger: 0.015 });
+            },
+
+            // Janela de edição
+            modalAbrir(fundo, caixa) {
+                if (!ativo()) return;
+                gsap.fromTo(fundo, { opacity: 0 }, { opacity: 1, duration: 0.2, clearProps: "opacity" });
+                gsap.fromTo(caixa, { opacity: 0, y: 24, scale: 0.97 }, { ...padrao, opacity: 1, y: 0, scale: 1, clearProps: "opacity,transform" });
+                entrar(caixa.querySelectorAll(".prh-rotulo"), { y: 8, duration: 0.25, stagger: 0.02, delay: 0.1 });
+            },
+            modalFechar(fundo, caixa, aoTerminar) {
+                if (!ativo()) return aoTerminar();
+                gsap.to(caixa, { duration: 0.18, ease: "power1.in", opacity: 0, y: 16, scale: 0.98 });
+                gsap.to(fundo, { duration: 0.2, opacity: 0, onComplete: () => { gsap.set([fundo, caixa], { clearProps: "all" }); aoTerminar(); } });
+            },
+
+            // Menu suspenso (ex.: copiar/enviar email)
+            menu(menu) {
+                if (!ativo()) return;
+                gsap.from(menu, { duration: 0.18, ease: "power2.out", opacity: 0, y: -6, scale: 0.96, transformOrigin: "top left", clearProps: "opacity,transform" });
+            },
+
+            // Menu sanduíche do topo (celular)
+            menuTopo(menu, abrir) {
+                if (!ativo() || !abrir || window.matchMedia("(min-width: 768px)").matches) return;
+                gsap.fromTo(menu, { height: 0, opacity: 0 }, { duration: 0.3, ease: "power2.out", height: "auto", opacity: 1, clearProps: "height,opacity" });
+                entrar(menu.querySelectorAll(".prh-btn"), { y: -6, duration: 0.2, stagger: 0.03, delay: 0.05 });
+            },
+
+            // Aviso flutuante (a centralização usa xPercent para não brigar com o translateX(-50%) do CSS)
+            aviso(aviso) {
+                if (!ativo()) return;
+                gsap.fromTo(aviso, { opacity: 0, y: 20, xPercent: -50, x: 0 }, { duration: 0.3, ease: "back.out(1.7)", opacity: 1, y: 0, clearProps: "opacity,transform" });
+            },
+            avisoSair(aviso, aoTerminar) {
+                if (!ativo()) return aoTerminar();
+                gsap.to(aviso, { duration: 0.2, opacity: 0, y: 10, onComplete: () => { gsap.set(aviso, { clearProps: "all" }); aoTerminar(); } });
+            }
+        };
+    })();
+
+    // =============================================
     // COMPONENTES
     // =============================================
 
@@ -141,8 +219,9 @@
             const a = tela$.aviso;
             a.textContent = msg;
             a.className = "prh-aviso" + (erro ? " prh-aviso-erro" : "");
+            ANIM.aviso(a);
             clearTimeout(UI.aviso.t);
-            UI.aviso.t = setTimeout(() => { a.className = "prh-aviso prh-escondido"; }, erro ? 7000 : 2500);
+            UI.aviso.t = setTimeout(() => ANIM.avisoSair(a, () => { a.className = "prh-aviso prh-escondido"; }), erro ? 7000 : 2500);
         },
 
         carregando(texto) {
@@ -167,6 +246,7 @@
                 const cabeAbaixo = r.bottom + 4 + menu.offsetHeight <= window.innerHeight;
                 menu.style.top = (cabeAbaixo ? r.bottom + 4 : r.top - menu.offsetHeight - 4) + "px";
                 menu.style.left = Math.max(8, Math.min(r.left, window.innerWidth - menu.offsetWidth - 8)) + "px";
+                ANIM.menu(menu);
             },
             fechar() {
                 UI.menu.atual?.remove();
@@ -180,6 +260,7 @@
                 tela$.menuTopo.classList.toggle("prh-aberto", abrir);
                 tela$.btnMenu.setAttribute("aria-expanded", String(abrir));
                 tela$.btnMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+                ANIM.menuTopo(tela$.menuTopo, abrir);
             },
             fechar() { if (tela$.menuTopo) UI.menuTopo.alternar(false); }
         },
@@ -189,11 +270,17 @@
                 tela$.modalTitulo.textContent = titulo;
                 tela$.modal.classList.remove("prh-escondido");
                 document.documentElement.classList.add("prh-sem-rolagem");
+                ANIM.modalAbrir(tela$.modal, tela$.modal.firstChild);
                 tela$.campos.querySelector("input:not([readonly]), textarea")?.focus();
             },
             fechar() {
-                tela$.modal.classList.add("prh-escondido");
-                document.documentElement.classList.remove("prh-sem-rolagem");
+                if (!tela$.modal || tela$.modal.classList.contains("prh-escondido") || UI.modal.fechando) return;
+                UI.modal.fechando = true;
+                ANIM.modalFechar(tela$.modal, tela$.modal.firstChild, () => {
+                    tela$.modal.classList.add("prh-escondido");
+                    document.documentElement.classList.remove("prh-sem-rolagem");
+                    UI.modal.fechando = false;
+                });
             }
         }
     };
@@ -306,6 +393,7 @@
         ]);
 
         limpar(raiz).append(topo, tela$.main, tela$.modal, tela$.aviso);
+        ANIM.topo(topo);
         if (PRH.noAdmin) raiz.classList.add("prh-no-admin");
     }
 
@@ -327,8 +415,10 @@
             limpar(tela$.main).appendChild(el("p", { class: "prh-vazio", text: "Escolha uma tela no menu acima." }));
             return;
         }
-        limpar(tela$.main).appendChild(el("div", { class: "prh-cartoes" },
-            itens.map(it => UI.cartao(it.titulo, it.descricao, () => abrir(it.tela)))));
+        const grade = el("div", { class: "prh-cartoes" },
+            itens.map(it => UI.cartao(it.titulo, it.descricao, () => abrir(it.tela))));
+        limpar(tela$.main).appendChild(grade);
+        ANIM.cartoes(grade.children);
     }
 
     async function abrir(tela) {
@@ -383,10 +473,12 @@
                 return;
             }
             linhas.forEach(r => tbody.appendChild(linhaTabela(r)));
+            ANIM.linhas(tbody);
         }
 
         busca.addEventListener("input", () => preencher(busca.value));
         preencher(filtro);
+        ANIM.tela(tela$.main);
     }
 
     // ---------- formulário ----------
