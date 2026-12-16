@@ -31,22 +31,23 @@
             .logo-symbol { font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 1em; line-height: 1;
                            background: linear-gradient(135deg, #ff0000, #ff8c00); -webkit-background-clip: text; background-clip: text; color: transparent; }
             .logo-name   { font-family: "Changa One", sans-serif; font-size: 1em; line-height: 1; color: #000; }
-            .logo-topo     { @apply bg-white rounded-lg px-2.5 py-1 shadow-sm; font-size: 26px; }
+            .logo-topo     { font-size: 26px; }
             .logo-entrada  { font-size: 56px; }
 
             /* ---------- cabeçalho ---------- */
-            .topo           { @apply bg-blue-900 text-white; }
+            /* Vidro fosco: fundo branco translúcido + desfoque do que passa por baixo */
+            .topo           { @apply sticky top-0 z-30 bg-white/60 backdrop-blur-md backdrop-saturate-150 border-b border-white/60 shadow-sm text-slate-800; }
             .topo-conteudo  { @apply max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4; }
             .topo-marca     { @apply flex items-center gap-3 cursor-pointer; }
-            .topo-subtitulo { @apply text-sm font-medium text-white/80 hidden sm:inline; }
+            .topo-subtitulo { @apply text-sm font-medium text-slate-500 hidden sm:inline; }
 
             /* ---------- botões ---------- */
             .btn            { @apply inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm transition disabled:opacity-50; }
             .btn-primario   { @apply bg-blue-900 text-white hover:bg-blue-800; }
             .btn-secundario { @apply border border-blue-900 text-blue-900 hover:bg-blue-50; }
-            .btn-claro      { @apply border border-white/40 text-white px-3 py-1 hover:bg-white/10; }
-            .btn-nav        { @apply border border-white/40 text-white px-3 py-1 hover:bg-white/10; }
-            .btn-nav-ativo  { @apply border border-white bg-white text-blue-900 px-3 py-1; }
+            .btn-claro      { @apply border border-slate-300 bg-white/40 text-slate-700 px-3 py-1 hover:bg-white/80; }
+            .btn-nav        { @apply border border-transparent text-slate-700 px-3 py-1 hover:bg-white/70 hover:border-slate-200; }
+            .btn-nav-ativo  { @apply border border-blue-900 bg-blue-900 text-white px-3 py-1 shadow-sm; }
             .btn-pequeno    { @apply px-2 py-1 text-xs; }
 
             /* ---------- campos ---------- */

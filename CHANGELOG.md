@@ -4,6 +4,7 @@ Uma linha por mudança, da mais recente para a mais antiga.
 Marque com **[API]** quando a mudança exigir colar o `Code.gs` novo e publicar uma nova versão no Apps Script.
 
 ## 2026-12-16
+- Barra do topo transparente com efeito de vidro fosco (desfoque), fixa ao rolar a página.
 - Logo Fang (方 Fang) no topo do painel, na tela de entrada e como ícone da aba.
 - Código reorganizado em módulos reaproveitáveis (`util`, `api`, `ui`, `celulas`, `telas`, `app`), configuração em `js/config.json` e visual Tailwind em classes nomeadas no `index.html`.
 - Tabelas com layout mais definido (cabeçalho azul, linhas alternadas, contador de registros); telefones viram links de WhatsApp (wa.me) e emails abrem menu com Copiar email ou Enviar email.
