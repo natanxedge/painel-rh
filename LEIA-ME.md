@@ -3,9 +3,14 @@
 Página Tailwind estática + Apps Script como API, igual ao `formaturacontrole`. Sem Google Cloud, sem OAuth.
 
 ```
-index.html          página
-js/config.js        URL da API e nomes das telas
-js/app.js           telas, formulário e chamadas à API
+index.html          página e classes de estilo (Tailwind com @apply)
+js/config.json      URL da API, nomes das telas e tipos de coluna
+js/util.js          funções gerais (criar elementos, copiar texto…)
+js/api.js           chamadas ao Apps Script
+js/ui.js            componentes reaproveitáveis (botão, etiqueta, menu, aviso, janela)
+js/celulas.js       como cada tipo de coluna aparece (status, telefone, email…)
+js/telas.js         telas: acesso, início, tabela e formulário
+js/app.js           estado e início do painel
 apps-script/Code.gs vai no Apps Script da planilha (não sobe pro GitHub)
 ```
 
@@ -18,14 +23,14 @@ apps-script/Code.gs vai no Apps Script da planilha (não sobe pro GitHub)
 4. Copie a URL que termina em `/exec`.
 
 ## 2. Página
-1. Em `js/config.js`, cole a URL em `API_URL`.
+1. Em `js/config.json`, cole a URL em `apiUrl`.
 2. Suba `index.html` e a pasta `js/` para um repositório no GitHub e ative o **GitHub Pages** (Settings > Pages > branch main).
 3. Abra a página, digite a chave de acesso e pronto. A chave fica salva no navegador até clicar em **Sair**.
 
 ## Segurança
 - A planilha tem CPF e telefone, por isso a API só responde com a chave certa. A chave **não** fica no código do GitHub, só no Apps Script e no navegador de quem digitou.
 - Para trocar a chave (ex.: alguém saiu da empresa), mude o valor de `CHAVE_ACESSO`. Todo mundo precisa digitar a nova.
-- Não coloque a chave em `config.js`: repositório público no GitHub é visível para qualquer pessoa.
+- Não coloque a chave em `config.json`: repositório público no GitHub é visível para qualquer pessoa.
 
 ## Atualizar a API depois de mudar o Code.gs
 **Implantar > Gerenciar implantações > lápis > Versão: Nova versão > Implantar.** A URL continua a mesma.
