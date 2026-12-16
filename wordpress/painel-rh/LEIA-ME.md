@@ -16,6 +16,7 @@ assets/vendor/gsap.min.js  GSAP 3.15.1 para as animações (sem ele, o painel fu
 assets/painel-rh.css     visual do painel (classes prh-, sem Tailwind)
 assets/configuracoes.js  botão "Testar conexão"
 uninstall.php            apaga as opções ao excluir o plugin
+CHANGELOG.md             histórico de versões do plugin
 ```
 
 ## Instalar
@@ -38,6 +39,12 @@ O Apps Script (`apps-script/Code.gs`) **não muda**: o plugin usa a mesma API.
 - A página com o shortcode é enviada sem cache e marcada para não ser indexada.
 - Quem tem acesso pode ver e editar tudo da planilha (inclui CPF e telefone). Libere só os perfis necessários.
 
+## Versões
+Toda atualização do plugin ganha uma versão nova (MAJOR.MINOR.PATCH, regras no `CHANGELOG.md` do plugin):
+1. Escreva a seção da versão nova em `painel-rh/CHANGELOG.md` e uma linha no `CHANGELOG.md` da raiz.
+2. Rode `wordpress/versao.sh X.Y.Z`. O script troca a versão no cabeçalho do plugin, na constante `PAINEL_RH_VERSAO`
+   (que também força o navegador a baixar o CSS e o JS novos) e no `readme.txt`, e gera `painel-rh-X.Y.Z.zip`.
+
 ## Atualizar o plugin
-Gere um zip novo da pasta `wordpress/painel-rh` (ou baixe o do pull request) e envie de novo em
+Use o `painel-rh-X.Y.Z.zip` da versão nova e envie de novo em
 **Plugins > Adicionar novo > Enviar plugin**. O WordPress pergunta se quer substituir: confirme. As configurações ficam.

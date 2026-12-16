@@ -4,7 +4,8 @@ Uma linha por mudança, da mais recente para a mais antiga.
 Marque com **[API]** quando a mudança exigir colar o `Code.gs` novo e publicar uma nova versão no Apps Script.
 
 ## 2026-12-16
-- Plugin WordPress em `wordpress/painel-rh`: painel no WP Admin e no shortcode `[painel_rh]`, URL do Apps Script e chave configuradas em Configurações > Painel de RH, chave guardada só no servidor e acesso por perfil de usuário. O Apps Script não muda. Inclui o logo Fang (sem o texto ao lado), o menu sanduíche no celular, as animações com GSAP (que vem junto no plugin), o topo em vidro fosco, a cor principal #ff8c00 (classes `prh-bg-fang`, `prh-texto-fang` e `prh-borda-fang`) e as fontes Changa One e Telex.
+- Plugin WordPress **1.1.0** (`wordpress/painel-rh`): mesmo visual do site (logo Fang, topo em vidro, cor #ff8c00, fontes Changa One e Telex, menu sanduíche, animações GSAP) e versionamento do plugin com `wordpress/versao.sh` e `wordpress/painel-rh/CHANGELOG.md`.
+- Plugin WordPress **1.0.0** (`wordpress/painel-rh`): painel no WP Admin e no shortcode `[painel_rh]`, URL do Apps Script e chave configuradas em Configurações > Painel de RH, chave guardada só no servidor e acesso por perfil de usuário. O Apps Script não muda.
 - Animações com GSAP (`js/animacoes.js`): entrada das telas, cartões e linhas em cascata, janela de edição, menus, avisos e tela de entrada. Respeitam "reduzir movimento" do sistema.
 - Menu sanduíche no celular: abas e botão Sair ficam num menu que abre pelo ícone ☰ no topo.
 - Removido o texto "Painel de RH" ao lado do logo no topo.
