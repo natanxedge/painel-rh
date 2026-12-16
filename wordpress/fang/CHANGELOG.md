@@ -7,6 +7,10 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao-tema.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.7.0 (2026-12-16)
+- Sem a barra preta do WordPress no site, para todos os usuários (inclusive administradores). O WP Admin continua em `/wp-admin`.
+- Menu do usuário no topo sem "Meu perfil" e "Painel do WordPress": ficam Painel de RH (quem tem acesso), Trocar senha e Sair.
+
 ## 1.6.0 (2026-12-16)
 - **Login dentro do tema**: a tela `wp-login.php` e os links de login (Entrar, acesso ao WP Admin sem login) levam ao cartão de login
   da página inicial, com topo, visual e rodapé do tema; depois de entrar, a pessoa vai para onde queria ir.

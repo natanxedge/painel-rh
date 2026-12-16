@@ -20,6 +20,7 @@ O plugin (`wordpress/painel-rh`) tem versões próprias, registradas em `wordpre
 
 ## Tema WordPress
 O tema Fang (`wordpress/fang`) tem versões próprias, registradas em `wordpress/fang/CHANGELOG.md` e geradas com `wordpress/versao-tema.sh`. Resumo:
+- Tema WordPress **1.7.0** (`wordpress/fang`): sem a barra do WordPress no site para todos e menu do usuário sem "Meu perfil" e "Painel do WordPress".
 - Tema WordPress **1.6.0** (`wordpress/fang`): login e troca de senha dentro do tema, na página inicial; `wp-login.php` leva ao cartão de login.
 - Tema WordPress **1.5.0** (`wordpress/fang`): configura sozinho a página inicial estática ao ativar ou atualizar.
 - Tema WordPress **1.4.0** (`wordpress/fang`): página inicial estática com conteúdo por perfil: cartão de login para quem não entrou, Painel de RH para Administrador e Analista de RH e Minhas provas para o Funcionário.

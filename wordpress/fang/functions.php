@@ -102,7 +102,7 @@ function fang_menu_topo() {
     echo '</ul>';
 }
 
-/** Perfil no topo: foto, nome e menu (editar perfil, painel do WordPress, sair). Sem login, mostra "Entrar". */
+/** Perfil no topo: foto, nome e menu (Painel de RH, Trocar senha, Sair). Sem login, mostra "Entrar". */
 function fang_perfil() {
     if (!is_user_logged_in()) {
         printf('<a class="btn btn-claro perfil-entrar" href="%s">%s</a>', esc_url(wp_login_url(get_permalink() ?: home_url('/'))), esc_html__('Entrar', 'fang'));
@@ -118,14 +118,8 @@ function fang_perfil() {
             <span class="perfil-seta" aria-hidden="true">▾</span>
         </button>
         <ul id="menuPerfil" class="perfil-menu">
-            <?php if (!fang_so_funcionario()) : // funcionário não entra no WP Admin, onde fica "Meu perfil" ?>
-                <li><a href="<?php echo esc_url(get_edit_profile_url($usuario->ID)); ?>"><?php esc_html_e('Meu perfil', 'fang'); ?></a></li>
-            <?php endif; ?>
             <?php if (fang_pode_painel_rh()) : ?>
                 <li><a href="<?php echo esc_url(painel_rh_link_painel()); ?>"><?php esc_html_e('Painel de RH', 'fang'); ?></a></li>
-            <?php endif; ?>
-            <?php if (current_user_can('edit_posts')) : ?>
-                <li><a href="<?php echo esc_url(admin_url()); ?>"><?php esc_html_e('Painel do WordPress', 'fang'); ?></a></li>
             <?php endif; ?>
             <?php if (function_exists('painel_rh_url_trocar_senha')) : ?>
                 <li><a href="<?php echo esc_url(painel_rh_url_trocar_senha()); ?>"><?php esc_html_e('Trocar senha', 'fang'); ?></a></li>
@@ -172,6 +166,9 @@ add_action('init', function () {
         fang_configurar_inicio();
     }
 }, 21);
+
+// Sem a barra preta do WordPress no site, para todos (o WP Admin continua no endereço /wp-admin).
+add_filter('show_admin_bar', '__return_false', 99);
 
 /** O usuário pode abrir o Painel de RH (plugin 1.3.0+)? */
 function fang_pode_painel_rh() {
