@@ -44,7 +44,7 @@ Cartões da aba Painel, uma tela por aba com busca, **Editar** e **+ Novo** com 
 2. Toda mudança ganha uma **versão nova** (SemVer `MAIOR.MENOR.CORREÇÃO`, regras no topo do `CHANGELOG.md`):
    - uma seção `## [X.Y.Z] - data` no `CHANGELOG.md` com o que mudou;
    - o mesmo número em `versao` no `js/config.json` (aparece no rodapé do painel);
-   - depois do merge, uma tag `vX.Y.Z` no commit de merge e uma release no GitHub com o texto do CHANGELOG.
+   - depois do merge, o workflow **Releases** (GitHub Actions) cria sozinho a tag `vX.Y.Z` e a release com o texto do CHANGELOG. Cite o PR na linha, como `(#12)`, para a tag ir no commit certo.
 3. Mudanças só visuais mexem em `index.html` e `js/`: o GitHub Pages atualiza sozinho depois do merge.
 4. Se a mudança alterar `apps-script/Code.gs` (marcada com **[API]** no CHANGELOG e no pull request), depois do merge:
    cole o `Code.gs` novo no Apps Script e faça **Implantar > Gerenciar implantações > lápis > Nova versão > Implantar**.

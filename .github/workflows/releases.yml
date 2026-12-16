@@ -1,0 +1,24 @@
+# Cria tag e release no GitHub para cada versão nova do CHANGELOG.md
+# (roda a cada push na main e também pode ser disparado à mão em Actions).
+name: Releases
+
+on:
+  push:
+    branches: [main]
+    paths: ["CHANGELOG.md", "js/config.json"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Criar tags e releases que faltam
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/releases.py

@@ -7,10 +7,10 @@ Versões no formato [SemVer](https://semver.org/lang/pt-BR/) `MAIOR.MENOR.CORRE�
 - **CORREÇÃO**: ajuste pequeno ou correção de bug.
 
 Marque com **[API]** quando a mudança exigir colar o `Code.gs` novo e publicar uma nova versão no Apps Script.
-Cada versão tem uma tag `vX.Y.Z` e uma release no GitHub. A versão atual também fica em `js/config.json` (`versao`) e aparece no rodapé do painel.
+Cada versão tem uma tag `vX.Y.Z` e uma release no GitHub, criadas sozinhas pelo workflow `.github/workflows/releases.yml` depois do merge. A versão atual também fica em `js/config.json` (`versao`) e aparece no rodapé do painel.
 
 ## [1.10.0] - 2026-12-16
-- Versionamento: CHANGELOG organizado por versão, tags e releases no GitHub, campo `versao` em `js/config.json` e versão exibida no rodapé do painel.
+- Versionamento: CHANGELOG organizado por versão, campo `versao` em `js/config.json`, versão exibida no rodapé do painel e workflow que cria tags e releases sozinho a partir do CHANGELOG. (#13)
 
 ## [1.9.0] - 2026-12-16
 - Animações com GSAP (`js/animacoes.js`): entrada das telas, cartões e linhas em cascata, janela de edição, menus, avisos e tela de entrada. Respeitam "reduzir movimento" do sistema. (#12)
