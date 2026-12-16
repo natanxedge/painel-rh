@@ -15,8 +15,23 @@ if (!defined('ABSPATH')) { exit; }
 get_header();
 
 $fang_modo = fang_modo_inicio();
+// Troca de senha (obrigatória no primeiro acesso) dentro do tema: /?trocar_senha=1 (plugin Painel de RH 1.5.0+)
+if (is_user_logged_in() && function_exists('painel_rh_na_troca_de_senha') && painel_rh_na_troca_de_senha()) {
+    $fang_modo = 'senha';
+}
 
-if ($fang_modo === 'painel') :
+if ($fang_modo === 'senha') : ?>
+    <section class="inicio" aria-label="<?php esc_attr_e('Trocar senha', 'fang'); ?>">
+        <div class="inicio-texto">
+            <?php fang_logo('entrada'); ?>
+            <?php if (get_bloginfo('description')) : ?>
+                <p class="inicio-descricao"><?php bloginfo('description'); ?></p>
+            <?php endif; ?>
+        </div>
+        <?php echo painel_rh_html_troca_senha(); ?>
+    </section>
+
+<?php elseif ($fang_modo === 'painel') :
     // Painel de RH na página inicial (as abas entram no topo do tema)
     echo '<div class="inicio-painel">' . do_shortcode('[painel_rh]') . '</div>';
 

@@ -11,6 +11,7 @@
  *   - Administrador e Analista de RH: o Painel de RH ([painel_rh]);
  *   - Funcionário: "Olá, nome" e as Minhas provas;
  *   - outros perfis: boas-vindas com Trocar senha e Sair.
+ * Com ?trocar_senha=1, mostra a troca de senha (obrigatória no primeiro acesso) dentro do site.
  * Com o tema Fang 1.5.0+ a página inicial é desenhada pelo tema (mesmo comportamento, visual do tema).
  */
 
@@ -94,6 +95,9 @@ function painel_rh_html_aviso_acesso() {
     } elseif (isset($_GET['senha']) && $_GET['senha'] === 'trocada') {
         $aviso = 'Senha trocada com sucesso.';
         $tipo = 'ok';
+    } elseif (isset($_GET['loggedout']) && !is_user_logged_in()) {
+        $aviso = 'Você saiu.';
+        $tipo = 'ok';
     }
     if ($aviso === '') {
         return '';
@@ -129,7 +133,7 @@ function painel_rh_html_cartao_acesso($voltar = '') {
         <?php if (!is_user_logged_in()) : ?>
             <h2 class="cartao-acesso-titulo">Entrar</h2>
             <p class="texto-apoio">Use o seu CPF (só números) e a sua senha.</p>
-            <?php echo painel_rh_html_form_login($voltar); ?>
+            <?php echo painel_rh_html_form_login(painel_rh_destino_login($voltar)); ?>
             <p class="texto-apoio">Esqueceu a senha? Fale com o RH.</p>
         <?php else : ?>
             <h2 class="cartao-acesso-titulo">Olá, <?php echo esc_html(painel_rh_primeiro_nome_usuario()); ?>!</h2>
@@ -149,6 +153,9 @@ add_shortcode('painel_rh_inicio', function () {
     $voltar = get_permalink() ?: home_url('/');
     if (!painel_rh_tema_script(false)) {
         wp_enqueue_style('painel-rh-inicio', PAINEL_RH_URL . 'assets/inicio.css', array(), PAINEL_RH_VERSAO);
+    }
+    if (is_user_logged_in() && painel_rh_na_troca_de_senha()) {
+        return '<div class="prh-inicio">' . painel_rh_html_troca_senha() . '</div>';
     }
     switch (painel_rh_modo_inicio()) {
         case 'painel':

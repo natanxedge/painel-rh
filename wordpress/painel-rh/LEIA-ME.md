@@ -57,6 +57,10 @@ basta colocar `[painel_rh_inicio]` nela. O shortcode funciona com qualquer tema 
 
 Com o tema Fang 1.5.0+, a página inicial é desenhada pelo tema, com o mesmo comportamento.
 
+**Login e troca de senha dentro do site (1.5.0+)**: com o tema Fang 1.6.0+ ou a página inicial com `[painel_rh_inicio]`, quem abre
+`wp-login.php` ou um link de login vai para o cartão de login da página inicial, e a troca de senha fica em `/?trocar_senha=1`.
+Outro tema pode pedir o mesmo com `add_theme_support('painel-rh-login')` e mostrando `painel_rh_html_troca_senha()` na página inicial.
+
 ## Perfis e usuários dos funcionários
 O plugin cria dois perfis ao ser ativado ou atualizado:
 - **Funcionário**: entra no site e vê só as próprias provas. Não vê a barra do WordPress nem entra no WP Admin.

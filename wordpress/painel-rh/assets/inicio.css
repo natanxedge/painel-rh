@@ -19,3 +19,8 @@
 .prh-inicio .aviso-ok { background: #f0fdf4; border: 1px solid #bbf7d0; color: #166534; }
 .prh-inicio .minhas-provas-vazio { border: 1px dashed #cbd5e1; border-radius: .75rem; padding: 1.5rem; text-align: center; background: #fff; }
 .prh-inicio:has(.minhas-provas) { max-width: none; }
+.prh-inicio #prh-senha p { margin: 0 0 .75rem; }
+.prh-inicio #prh-senha label { display: block; font-size: .8rem; color: #64748b; margin-bottom: .25rem; }
+.prh-inicio #prh-senha .input { width: 100%; box-sizing: border-box; padding: .55rem .75rem; border: 1px solid #cbd5e1; border-radius: .375rem; font-size: 1rem; }
+.prh-inicio #prh-senha .button { width: 100%; cursor: pointer; border-radius: .375rem; padding: .55rem 1rem; background: #ff8c00; color: #fff; border: 0; }
+.prh-inicio .aviso-acesso p { margin: 0; }
