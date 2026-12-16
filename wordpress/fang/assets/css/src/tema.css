@@ -279,3 +279,6 @@ html.prh-sem-rolagem     { overflow: hidden; }
 .inicio-provas          { @apply mt-8; }
 .minhas-provas-titulo   { @apply titulo mb-4 text-2xl; }
 .minhas-provas-vazio    { @apply painel border border-dashed border-slate-300 p-8 text-center text-slate-600; }
+/* Página inicial com login (tema 1.4.0+): painel do RH ou boas-vindas do funcionário */
+.inicio-painel          { @apply -mt-2; }
+.inicio-boas-vindas     { @apply mb-6; }
