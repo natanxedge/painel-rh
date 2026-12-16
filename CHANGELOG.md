@@ -4,6 +4,7 @@ Uma linha por mudança, da mais recente para a mais antiga.
 Marque com **[API]** quando a mudança exigir colar o `Code.gs` novo e publicar uma nova versão no Apps Script.
 
 ## 2026-12-16
+- Removido o texto "Painel de RH" ao lado do logo no topo.
 - Fontes: Changa One como principal (títulos, botões, abas e cabeçalho da tabela) e Telex como secundária (textos e tabela); classes `font-titulo`/`fonte-titulo` e `font-texto`/`fonte-texto`.
 - Cor principal passa a ser só o laranja #ff8c00 (sem degradê) em botões, abas, tabela e realces; o degradê fica apenas no símbolo 方 do logo.
 - Cor principal passa a ser o degradê Fang (#ff0000 → #ff8c00): cores `fang-*` no Tailwind e classes `bg-fang`, `texto-fang` e `borda-fang`.
