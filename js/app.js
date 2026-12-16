@@ -26,7 +26,7 @@ async function iniciar() {
         const r = await API.menu();
         estado.menu = r.items;
         localStorage.setItem("rh_chave", estado.chave);
-        $("sair").classList.remove("hidden");
+        UI.menuTopo.logado(true);
         telaInicio();
     } catch (e) {
         if (estado.chave) telaChave("Não foi possível entrar: " + e.message);
@@ -37,6 +37,7 @@ $("frm").addEventListener("submit", salvarFormulario);
 $("cancelar").addEventListener("click", UI.modal.fechar);
 $("home").addEventListener("click", () => { if (estado.menu.length) telaInicio(); });
 $("sair").addEventListener("click", () => sair());
+$("btnMenu").addEventListener("click", () => UI.menuTopo.alternar());
 
 carregarConfig()
     .then(iniciar)

@@ -34,6 +34,14 @@
         return e;
     }
 
+    // Igual ao el(), para ícones SVG
+    function svg(tag, attrs = {}, filhos = []) {
+        const e = document.createElementNS("http://www.w3.org/2000/svg", tag);
+        for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+        filhos.forEach(f => e.appendChild(f));
+        return e;
+    }
+
     const limpar = alvo => { alvo.replaceChildren(); return alvo; };
     const regex = padrao => new RegExp(padrao, "i");
     const somenteDigitos = t => String(t).replace(/\D/g, "");
@@ -166,6 +174,16 @@
             }
         },
 
+        // Menu sanduíche do topo (celular)
+        menuTopo: {
+            alternar(abrir = !tela$.menuTopo.classList.contains("prh-aberto")) {
+                tela$.menuTopo.classList.toggle("prh-aberto", abrir);
+                tela$.btnMenu.setAttribute("aria-expanded", String(abrir));
+                tela$.btnMenu.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+            },
+            fechar() { if (tela$.menuTopo) UI.menuTopo.alternar(false); }
+        },
+
         modal: {
             abrir(titulo) {
                 tela$.modalTitulo.textContent = titulo;
@@ -246,6 +264,18 @@
 
     function montarEstrutura() {
         tela$.nav = el("nav", { class: "prh-nav", "aria-label": "Telas do Painel de RH" });
+        // Menu do topo: em linha no computador; no celular vira menu sanduíche
+        tela$.menuTopo = el("div", { id: "prh-menu-topo", class: "prh-menu-topo" }, [
+            tela$.nav,
+            PRH.ajustes ? el("a", { class: "prh-btn prh-btn-nav prh-ajustes", href: PRH.ajustes, text: "⚙ Configurações" }) : null
+        ]);
+        tela$.btnMenu = el("button", { type: "button", class: "prh-btn-sanduiche", "aria-label": "Abrir menu",
+            "aria-expanded": "false", "aria-controls": "prh-menu-topo", onclick: () => UI.menuTopo.alternar() });
+        tela$.btnMenu.appendChild(svg("svg", { viewBox: "0 0 24 24", width: 24, height: 24, fill: "none", stroke: "currentColor",
+            "stroke-width": 2, "stroke-linecap": "round", "aria-hidden": "true" }, [
+            svg("path", { class: "prh-icone-abrir", d: "M4 7h16M4 12h16M4 17h16" }),
+            svg("path", { class: "prh-icone-fechar", d: "M6 6l12 12M18 6L6 18" })
+        ]));
         tela$.main = el("div", { class: "prh-conteudo" });
         tela$.modalTitulo = el("h3", { class: "prh-modal-titulo" });
         tela$.campos = el("div", { class: "prh-modal-campos" });
@@ -271,8 +301,8 @@
                     el("span", { class: "prh-logo-nome", "aria-hidden": "true", text: "Fang" })
                 ])
             ]),
-            tela$.nav,
-            PRH.ajustes ? el("a", { class: "prh-btn prh-btn-nav prh-ajustes", href: PRH.ajustes, text: "⚙ Configurações" }) : null
+            tela$.btnMenu,
+            tela$.menuTopo
         ]);
 
         limpar(raiz).append(topo, tela$.main, tela$.modal, tela$.aviso);
@@ -280,6 +310,7 @@
     }
 
     function desenharNav() {
+        UI.menuTopo.fechar();
         const n = limpar(tela$.nav);
         Object.keys(CONFIG.telas || {}).forEach(t =>
             n.appendChild(UI.botao(nomeTela(t), () => abrir(t), estado.tela === t ? "navAtivo" : "nav",
@@ -436,7 +467,7 @@
     }
 
     document.addEventListener("click", ev => { if (!ev.target.closest(".prh-menu")) UI.menu.fechar(); });
-    document.addEventListener("keydown", ev => { if (ev.key === "Escape") { UI.menu.fechar(); UI.modal.fechar(); } });
+    document.addEventListener("keydown", ev => { if (ev.key === "Escape") { UI.menu.fechar(); UI.modal.fechar(); UI.menuTopo.fechar(); } });
     document.addEventListener("scroll", UI.menu.fechar, true);
 
     iniciar();

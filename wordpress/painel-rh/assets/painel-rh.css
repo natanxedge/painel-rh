@@ -75,7 +75,18 @@ html.prh-sem-rolagem { overflow: hidden; }
     background-image: linear-gradient(135deg, var(--prh-fang-vermelho), var(--prh-fang)); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .prh .prh-logo-nome { font-family: "Changa One", sans-serif; font-size: 1em; line-height: 1; color: #000; }
-.prh .prh-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.prh .prh-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
+/* Menu do topo: em linha no computador; no celular vira menu sanduíche */
+.prh .prh-menu-topo { display: flex; flex: 1; align-items: center; gap: 8px; }
+.prh .prh-btn-sanduiche {
+    display: none; margin: 0 0 0 auto; padding: 0; width: 40px; height: 40px; align-items: center; justify-content: center;
+    border: 0; border-radius: 6px; background: transparent; color: #334155; cursor: pointer; box-shadow: none; min-height: 0;
+}
+.prh .prh-btn-sanduiche:hover { background: rgba(255,255,255,.7); }
+.prh .prh-btn-sanduiche:focus:not(:focus-visible) { outline: none; }
+.prh .prh-btn-sanduiche .prh-icone-fechar,
+.prh .prh-btn-sanduiche[aria-expanded="true"] .prh-icone-abrir { display: none; }
+.prh .prh-btn-sanduiche[aria-expanded="true"] .prh-icone-fechar { display: inline; }
 .prh .prh-ajustes { margin-left: auto; }
 .prh .prh-conteudo { padding: 16px; }
 
@@ -198,6 +209,13 @@ html.prh-sem-rolagem { overflow: hidden; }
 .prh-aviso-acesso { padding: 16px; border: 1px solid #e2e8f0; border-radius: 8px; background: #f8fafc; }
 
 /* ---------- celular ---------- */
+@media (max-width: 767px) {
+    .prh .prh-btn-sanduiche { display: inline-flex; }
+    .prh .prh-menu-topo { display: none; width: 100%; flex: none; flex-direction: column; align-items: stretch; padding-bottom: 8px; }
+    .prh .prh-menu-topo.prh-aberto { display: flex; }
+    .prh .prh-nav { flex-direction: column; gap: 4px; }
+    .prh .prh-menu-topo .prh-btn { justify-content: flex-start; }
+}
 @media (max-width: 640px) {
     .prh .prh-modal-campos { grid-template-columns: 1fr; }
     .prh .prh-busca { width: 100%; }
