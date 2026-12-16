@@ -269,8 +269,7 @@
                 el("span", { class: "prh-logo", role: "img", "aria-label": "Fang" }, [
                     el("span", { class: "prh-logo-simbolo", "aria-hidden": "true", text: "方" }),
                     el("span", { class: "prh-logo-nome", "aria-hidden": "true", text: "Fang" })
-                ]),
-                el("span", { class: "prh-subtitulo", text: "Painel de RH" })
+                ])
             ]),
             tela$.nav,
             PRH.ajustes ? el("a", { class: "prh-btn prh-btn-nav prh-ajustes", href: PRH.ajustes, text: "⚙ Configurações" }) : null
