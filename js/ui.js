@@ -84,6 +84,22 @@ const UI = {
         }
     },
 
+    // Menu sanduíche do topo (celular)
+    menuTopo: {
+        alternar(abrir = !$("menuTopo").classList.contains("aberto")) {
+            $("menuTopo").classList.toggle("aberto", abrir);
+            $("btnMenu").setAttribute("aria-expanded", String(abrir));
+            $("btnMenu").setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
+        },
+        fechar() { UI.menuTopo.alternar(false); },
+        // Mostra ou esconde o botão sanduíche e o Sair (só aparecem com alguém logado)
+        logado(sim) {
+            $("btnMenu").classList.toggle("hidden", !sim);
+            $("sair").classList.toggle("hidden", !sim);
+            if (!sim) UI.menuTopo.fechar();
+        }
+    },
+
     modal: {
         abrir(titulo) { $("modalTitulo").textContent = titulo; $("modal").classList.remove("hidden"); },
         fechar() { $("modal").classList.add("hidden"); }
@@ -91,5 +107,5 @@ const UI = {
 };
 
 document.addEventListener("click", ev => { if (!ev.target.closest("#menuSuspenso")) UI.menu.fechar(); });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape") { UI.menu.fechar(); UI.modal.fechar(); } });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") { UI.menu.fechar(); UI.modal.fechar(); UI.menuTopo.fechar(); } });
 document.addEventListener("scroll", UI.menu.fechar, true);

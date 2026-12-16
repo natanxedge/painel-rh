@@ -6,7 +6,7 @@ const nomeTela = tela => CONFIG.telas[tela] || tela;
 
 function telaChave(msg) {
     limpar($("nav"));
-    $("sair").classList.add("hidden");
+    UI.menuTopo.logado(false);
     const campo = UI.campo({ type: "password", placeholder: "Chave de acesso", class: "campo w-full mb-4" });
     const form = el("form", { class: "painel max-w-sm mx-auto mt-16 p-8" }, [
         el("div", { class: "flex justify-center mb-6" }, UI.logo("logo-entrada")),
@@ -21,6 +21,7 @@ function telaChave(msg) {
 }
 
 function desenharNav() {
+    UI.menuTopo.fechar();
     const n = limpar($("nav"));
     Object.keys(CONFIG.telas).forEach(t =>
         n.appendChild(UI.botao(nomeTela(t), () => abrir(t), estado.tela === t ? "navAtivo" : "nav")));

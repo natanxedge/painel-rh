@@ -75,6 +75,15 @@
             .topo           { @apply sticky top-0 z-30 bg-white/60 backdrop-blur-md backdrop-saturate-150 border-b border-white/60 shadow-sm text-slate-800; }
             .topo-conteudo  { @apply max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4; }
             .topo-marca     { @apply flex items-center gap-3 cursor-pointer; }
+            /* Menu do topo: no computador fica em linha; no celular (abaixo de md) vira menu sanduíche */
+            .menu-topo        { @apply hidden w-full flex-col gap-2 pb-2 md:flex md:w-auto md:flex-1 md:flex-row md:items-center md:pb-0; }
+            .menu-topo.aberto { @apply flex; }
+            .menu-topo-nav    { @apply flex flex-col gap-1 md:flex-row md:flex-wrap md:gap-2; }
+            .menu-topo-nav .btn { @apply justify-start md:justify-center; }
+            .btn-sanduiche    { @apply ml-auto inline-flex items-center justify-center w-10 h-10 rounded-md text-slate-700 hover:bg-white/70 md:hidden; }
+            .btn-sanduiche .icone-fechar,
+            .btn-sanduiche[aria-expanded="true"] .icone-abrir  { display: none; }
+            .btn-sanduiche[aria-expanded="true"] .icone-fechar { display: inline; }
 
             /* ---------- botões ---------- */
             .btn            { @apply fonte-titulo inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm transition disabled:opacity-50; }
@@ -142,8 +151,17 @@
             <h1 id="home" class="topo-marca" title="Ir para o início">
                 <span class="logo logo-topo" role="img" aria-label="Fang"><span class="logo-symbol" aria-hidden="true">方</span><span class="logo-name" aria-hidden="true">Fang</span></span>
             </h1>
-            <nav id="nav" class="flex flex-wrap gap-2"></nav>
-            <button id="sair" class="hidden btn btn-claro ml-auto">Sair</button>
+            <!-- Menu sanduíche: aparece só no celular e quando há alguém logado -->
+            <button id="btnMenu" type="button" class="hidden btn-sanduiche" aria-label="Abrir menu" aria-expanded="false" aria-controls="menuTopo">
+                <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path class="icone-abrir" d="M4 7h16M4 12h16M4 17h16"/>
+                    <path class="icone-fechar" d="M6 6l12 12M18 6L6 18"/>
+                </svg>
+            </button>
+            <div id="menuTopo" class="menu-topo">
+                <nav id="nav" class="menu-topo-nav"></nav>
+                <button id="sair" class="hidden btn btn-claro md:ml-auto">Sair</button>
+            </div>
         </div>
     </header>
 
