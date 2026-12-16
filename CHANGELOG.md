@@ -4,6 +4,7 @@ Uma linha por mudança, da mais recente para a mais antiga.
 Marque com **[API]** quando a mudança exigir colar o `Code.gs` novo e publicar uma nova versão no Apps Script.
 
 ## 2026-12-16
+- Plugin WordPress em `wordpress/painel-rh`: painel no WP Admin e no shortcode `[painel_rh]`, URL do Apps Script e chave configuradas em Configurações > Painel de RH, chave guardada só no servidor e acesso por perfil de usuário. O Apps Script não muda.
 - Código reorganizado em módulos reaproveitáveis (`util`, `api`, `ui`, `celulas`, `telas`, `app`), configuração em `js/config.json` e visual Tailwind em classes nomeadas no `index.html`.
 - Tabelas com layout mais definido (cabeçalho azul, linhas alternadas, contador de registros); telefones viram links de WhatsApp (wa.me) e emails abrem menu com Copiar email ou Enviar email.
 - Fluxo de trabalho: mudanças passam a ser feitas por pull request; criado este CHANGELOG.
