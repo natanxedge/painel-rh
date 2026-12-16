@@ -27,7 +27,7 @@ e a troca de senha (inclusive a obrigatória do primeiro acesso, com o plugin 1.
 ## Integração com o plugin (Painel de RH 1.2.0+)
 Na página com o `[painel_rh]`:
 - as abas do painel (Início do RH, Colaboradores, Desligamentos…, Configurações) aparecem no topo do tema, na mesma linha e logo à esquerda do menu principal, como parte dele (em telas menores que 1280px, dentro do menu sanduíche);
-- o perfil do usuário fica no topo (Meu perfil, Painel do WordPress, Sair);
+- o perfil do usuário fica no topo (Painel de RH, Trocar senha, Sair). A barra preta do WordPress não aparece no site (tema 1.7.0+); o WP Admin continua em `/wp-admin`;
 - o painel usa o visual do tema (as classes `prh-*` estão em `assets/css/src/tema.css`) e as animações do tema (`window.FANG.anim` em `assets/js/tema.js`). Mudou o tema, mudou o painel.
 
 No WP Admin o painel continua com o visual próprio do plugin.
