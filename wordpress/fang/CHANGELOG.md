@@ -7,6 +7,11 @@ Versionamento semântico (MAJOR.MINOR.PATCH):
 
 A cada versão nova: rode `wordpress/versao-tema.sh X.Y.Z`, escreva aqui o que mudou e anote também no `CHANGELOG.md` da raiz.
 
+## 1.2.0 (2026-12-16)
+- As abas do Painel de RH ficam na mesma linha e logo à esquerda do menu principal, com o mesmo estilo, como parte dele
+  (antes ficavam numa segunda linha separada). A aba aberta do painel é a destacada em laranja.
+- Com as abas no topo, o menu fica em linha a partir de 1280px; entre 768 e 1279px vira menu sanduíche para não quebrar em duas linhas.
+
 ## 1.1.0 (2026-12-16)
 - Integração com o plugin Painel de RH 1.2.0: na página do `[painel_rh]`, as abas do painel entram no topo do tema
   (segunda linha no computador, dentro do menu sanduíche no celular), sem a barra própria do plugin.

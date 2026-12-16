@@ -14,7 +14,7 @@ O painel ocupa toda a largura da página, abaixo do topo do tema. Numa página c
 
 ## Integração com o plugin (Painel de RH 1.2.0+)
 Na página com o `[painel_rh]`:
-- as abas do painel (Início do RH, Colaboradores, Desligamentos…, Configurações) aparecem no topo do tema, numa segunda linha no computador e dentro do menu sanduíche no celular;
+- as abas do painel (Início do RH, Colaboradores, Desligamentos…, Configurações) aparecem no topo do tema, na mesma linha e logo à esquerda do menu principal, como parte dele (em telas menores que 1280px, dentro do menu sanduíche);
 - o perfil do usuário fica no topo (Meu perfil, Painel do WordPress, Sair);
 - o painel usa o visual do tema (as classes `prh-*` estão em `assets/css/src/tema.css`) e as animações do tema (`window.FANG.anim` em `assets/js/tema.js`). Mudou o tema, mudou o painel.
 
