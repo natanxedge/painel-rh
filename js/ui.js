@@ -31,6 +31,14 @@ const UI = {
         return el("span", { class: ESTILOS.badge[tom], text: texto });
     },
 
+    // Logo Fang. tamanho: classe de tamanho do index.html ("logo-topo", "logo-entrada"…)
+    logo(tamanho = "logo-entrada") {
+        return el("span", { class: "logo " + tamanho, role: "img", "aria-label": "Fang" }, [
+            el("span", { class: "logo-symbol", "aria-hidden": "true", text: "方" }),
+            el("span", { class: "logo-name", "aria-hidden": "true", text: "Fang" })
+        ]);
+    },
+
     campo(attrs = {}) {
         return el("input", { class: "campo", ...attrs });
     },

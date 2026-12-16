@@ -9,6 +9,7 @@ function telaChave(msg) {
     $("sair").classList.add("hidden");
     const campo = UI.campo({ type: "password", placeholder: "Chave de acesso", class: "campo w-full mb-4" });
     const form = el("form", { class: "painel max-w-sm mx-auto mt-16 p-8" }, [
+        el("div", { class: "flex justify-center mb-6" }, UI.logo("logo-entrada")),
         el("h2", { class: "titulo mb-2", text: "Entrar" }),
         el("p", { class: "texto-apoio mb-4", text: msg || "Digite a chave de acesso do Painel de RH." }),
         campo,
