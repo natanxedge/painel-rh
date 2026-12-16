@@ -5,34 +5,116 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Painel de RH</title>
     <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-100 text-slate-800 min-h-screen">
 
-    <header class="bg-blue-900 text-white">
-        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4">
-            <h1 id="home" class="text-lg font-semibold cursor-pointer">Painel de RH</h1>
+    <!-- =============================================
+         ESTILOS DO PAINEL
+         Cada classe junta utilitários do Tailwind (@apply).
+         Para mudar o visual de todos os botões, cartões, tabelas etc., edite aqui.
+         ============================================= -->
+    <style type="text/tailwindcss">
+        @layer components {
+            /* ---------- base ---------- */
+            .pagina        { @apply bg-slate-100 text-slate-800 min-h-screen; }
+            .conteudo      { @apply max-w-7xl mx-auto p-4; }
+            .titulo        { @apply text-xl font-semibold; }
+            .texto-apoio   { @apply text-sm text-slate-500; }
+            .painel        { @apply bg-white rounded-xl shadow; }
+
+            /* ---------- cabeçalho ---------- */
+            .topo          { @apply bg-blue-900 text-white; }
+            .topo-conteudo { @apply max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4; }
+            .topo-marca    { @apply text-lg font-semibold cursor-pointer; }
+
+            /* ---------- botões ---------- */
+            .btn            { @apply inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm transition disabled:opacity-50; }
+            .btn-primario   { @apply bg-blue-900 text-white hover:bg-blue-800; }
+            .btn-secundario { @apply border border-blue-900 text-blue-900 hover:bg-blue-50; }
+            .btn-claro      { @apply border border-white/40 text-white px-3 py-1 hover:bg-white/10; }
+            .btn-nav        { @apply border border-white/40 text-white px-3 py-1 hover:bg-white/10; }
+            .btn-nav-ativo  { @apply border border-white bg-white text-blue-900 px-3 py-1; }
+            .btn-pequeno    { @apply px-2 py-1 text-xs; }
+
+            /* ---------- campos ---------- */
+            .campo      { @apply rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-900/30 focus:border-blue-900; }
+            .campo-fixo { @apply bg-slate-100 text-slate-500; }
+            .rotulo     { @apply flex flex-col gap-1 text-xs text-slate-500; }
+
+            /* ---------- cartões da tela inicial ---------- */
+            .cartao        { @apply text-left bg-white rounded-xl border border-slate-200 p-5 hover:border-blue-900 hover:shadow transition; }
+            .cartao-titulo { @apply font-semibold text-blue-900 mb-1; }
+            .cartao-texto  { @apply text-sm text-slate-500; }
+
+            /* ---------- tabela ---------- */
+            .barra-tela    { @apply flex flex-wrap items-center gap-3 mb-4; }
+            .contador      { @apply text-xs text-slate-500 mb-2; }
+            .tabela-caixa  { @apply bg-white rounded-xl border border-slate-200 shadow-sm overflow-auto max-h-[calc(100vh-200px)]; }
+            .tabela        { @apply min-w-full text-sm; }
+            .tabela thead  { @apply sticky top-0 z-10 bg-blue-900 text-white; }
+            .tabela th     { @apply px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide whitespace-nowrap border-l border-white/10; }
+            .tabela td     { @apply px-3 py-2 whitespace-nowrap max-w-xs border-l border-slate-100 bg-white; }
+            .tabela tbody tr          { @apply border-t border-slate-100; }
+            .tabela tbody tr:nth-child(even) td { @apply bg-slate-50; }
+            .tabela tbody tr:hover td { @apply bg-blue-50; }
+            .tabela .col-acoes        { @apply sticky left-0 w-px px-2 py-1 border-l-0; }
+            .tabela th.col-acoes      { @apply bg-blue-900; }
+            .mensagem-vazia { @apply py-12 text-center text-slate-500; }
+
+            /* ---------- etiquetas e contatos ---------- */
+            .badge        { @apply rounded-full px-2 py-0.5 text-xs; }
+            .badge-neutro { @apply bg-slate-100 text-slate-700; }
+            .badge-alerta { @apply bg-amber-100 text-amber-800; }
+            .badge-ok     { @apply bg-green-100 text-green-800; }
+            .chip-whats   { @apply inline-flex items-center gap-1 rounded-full bg-green-50 text-green-800 border border-green-200 px-2 py-0.5 text-xs hover:bg-green-100; }
+            .link-email   { @apply inline-flex items-center gap-1 text-blue-800 hover:underline; }
+
+            /* ---------- menu suspenso ---------- */
+            .menu      { @apply fixed z-40 min-w-[11rem] rounded-lg border border-slate-200 bg-white py-1 shadow-lg; }
+            .menu-item { @apply block w-full text-left px-4 py-2 text-sm hover:bg-slate-100; }
+
+            /* ---------- janela do formulário ---------- */
+            .modal        { @apply fixed inset-0 z-20 bg-black/40 flex items-center justify-center p-4; }
+            .modal-caixa  { @apply bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col; }
+            .modal-titulo { @apply text-lg font-semibold px-6 pt-5 pb-3; }
+            .modal-campos { @apply grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 px-6 overflow-y-auto; }
+            .modal-rodape { @apply flex justify-end gap-2 px-6 py-4 border-t mt-4; }
+
+            /* ---------- aviso flutuante ---------- */
+            .aviso      { @apply fixed bottom-5 left-1/2 -translate-x-1/2 z-30 rounded-lg px-4 py-2 text-sm text-white shadow-lg bg-slate-800; }
+            .aviso-erro { @apply bg-red-700; }
+        }
+    </style>
+</head>
+<body class="pagina">
+
+    <header class="topo">
+        <div class="topo-conteudo">
+            <h1 id="home" class="topo-marca">Painel de RH</h1>
             <nav id="nav" class="flex flex-wrap gap-2"></nav>
-            <button id="sair" class="hidden ml-auto rounded border border-white/40 px-3 py-1 text-sm hover:bg-white/10">Sair</button>
+            <button id="sair" class="hidden btn btn-claro ml-auto">Sair</button>
         </div>
     </header>
 
-    <main id="main" class="max-w-7xl mx-auto p-4"></main>
+    <main id="main" class="conteudo"></main>
 
     <!-- Formulário de edição -->
-    <div id="modal" class="hidden fixed inset-0 z-20 bg-black/40 flex items-center justify-center p-4">
-        <form id="frm" class="bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col">
-            <h3 id="modalTitulo" class="text-lg font-semibold px-6 pt-5 pb-3"></h3>
-            <div id="campos" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 px-6 overflow-y-auto"></div>
-            <div class="flex justify-end gap-2 px-6 py-4 border-t mt-4">
-                <button type="button" id="cancelar" class="rounded-md border border-blue-900 text-blue-900 px-4 py-2">Cancelar</button>
-                <button type="submit" id="salvar" class="rounded-md bg-blue-900 text-white px-4 py-2 disabled:opacity-50">Salvar</button>
+    <div id="modal" class="hidden modal">
+        <form id="frm" class="modal-caixa">
+            <h3 id="modalTitulo" class="modal-titulo"></h3>
+            <div id="campos" class="modal-campos"></div>
+            <div class="modal-rodape">
+                <button type="button" id="cancelar" class="btn btn-secundario">Cancelar</button>
+                <button type="submit" id="salvar" class="btn btn-primario">Salvar</button>
             </div>
         </form>
     </div>
 
-    <div id="aviso" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-30 rounded-lg px-4 py-2 text-sm text-white shadow-lg"></div>
+    <div id="aviso" class="hidden aviso"></div>
 
-    <script src="js/config.js"></script>
+    <script src="js/util.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/celulas.js"></script>
+    <script src="js/telas.js"></script>
     <script src="js/app.js"></script>
 </body>
 </html>
