@@ -13,6 +13,13 @@
         tailwind.config = {
             theme: {
                 extend: {
+                    // Fontes: font-titulo (Changa One, principal) e font-texto (Telex, secundária).
+                    // font-sans também aponta para Telex, então todo texto comum já sai nela.
+                    fontFamily: {
+                        titulo: ['"Changa One"', "system-ui", "sans-serif"],
+                        texto: ["Telex", "system-ui", "sans-serif"],
+                        sans: ["Telex", "system-ui", "sans-serif"]
+                    },
                     colors: {
                         fang: {
                             DEFAULT: "#ff8c00",
@@ -27,7 +34,7 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Changa+One&family=Noto+Sans+SC:wght@900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One&family=Noto+Sans+SC:wght@900&family=Telex&display=swap" rel="stylesheet">
 
     <!-- =============================================
          ESTILOS DO PAINEL
@@ -39,7 +46,10 @@
             /* ---------- base ---------- */
             .pagina        { @apply bg-slate-100 text-slate-800 min-h-screen; }
             .conteudo      { @apply max-w-7xl mx-auto p-4; }
-            .titulo        { @apply text-xl font-semibold; }
+            /* Changa One tem um só peso: títulos usam font-normal para não engrossar artificialmente */
+            .fonte-titulo  { @apply font-titulo font-normal tracking-wide; }
+            .fonte-texto   { @apply font-texto; }
+            .titulo        { @apply fonte-titulo text-2xl; }
             .texto-apoio   { @apply text-sm text-slate-500; }
             .painel        { @apply bg-white rounded-xl shadow; }
 
@@ -65,15 +75,15 @@
             .topo           { @apply sticky top-0 z-30 bg-white/60 backdrop-blur-md backdrop-saturate-150 border-b border-white/60 shadow-sm text-slate-800; }
             .topo-conteudo  { @apply max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4; }
             .topo-marca     { @apply flex items-center gap-3 cursor-pointer; }
-            .topo-subtitulo { @apply text-sm font-medium text-slate-500 hidden sm:inline; }
+            .topo-subtitulo { @apply fonte-titulo text-base text-slate-500 hidden sm:inline; }
 
             /* ---------- botões ---------- */
-            .btn            { @apply inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm transition disabled:opacity-50; }
-            .btn-primario   { @apply bg-fang text-white font-medium shadow-sm hover:bg-fang-escuro hover:shadow; }
+            .btn            { @apply fonte-titulo inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm transition disabled:opacity-50; }
+            .btn-primario   { @apply bg-fang text-white shadow-sm hover:bg-fang-escuro hover:shadow; }
             .btn-secundario { @apply border border-fang-escuro text-fang-escuro hover:bg-fang-claro; }
             .btn-claro      { @apply border border-slate-300 bg-white/40 text-slate-700 px-3 py-1 hover:bg-white/80; }
             .btn-nav        { @apply border border-transparent text-slate-700 px-3 py-1 hover:bg-white/70 hover:border-slate-200; }
-            .btn-nav-ativo  { @apply border border-transparent bg-fang text-white font-medium px-3 py-1 shadow-sm; }
+            .btn-nav-ativo  { @apply border border-transparent bg-fang text-white px-3 py-1 shadow-sm; }
             .btn-pequeno    { @apply px-2 py-1 text-xs; }
 
             /* ---------- campos ---------- */
@@ -83,7 +93,7 @@
 
             /* ---------- cartões da tela inicial ---------- */
             .cartao        { @apply text-left bg-white rounded-xl border border-slate-200 p-5 hover:border-fang hover:shadow transition; }
-            .cartao-titulo { @apply font-semibold text-fang-escuro mb-1; }
+            .cartao-titulo { @apply fonte-titulo text-lg text-fang-escuro mb-1; }
             .cartao-texto  { @apply text-sm text-slate-500; }
 
             /* ---------- tabela ---------- */
@@ -92,7 +102,7 @@
             .tabela-caixa  { @apply bg-white rounded-xl border border-slate-200 shadow-sm overflow-auto max-h-[calc(100vh-200px)]; }
             .tabela        { @apply min-w-full text-sm; }
             .tabela thead  { @apply sticky top-0 z-10 bg-fang text-white; }
-            .tabela th     { @apply px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide whitespace-nowrap border-l border-white/10; }
+            .tabela th     { @apply fonte-titulo px-3 py-2.5 text-left text-sm uppercase tracking-wider whitespace-nowrap border-l border-white/10; }
             .tabela td     { @apply px-3 py-2 whitespace-nowrap max-w-xs border-l border-slate-100 bg-white; }
             .tabela tbody tr          { @apply border-t border-slate-100; }
             .tabela tbody tr:nth-child(even) td { @apply bg-slate-50; }
@@ -116,7 +126,7 @@
             /* ---------- janela do formulário ---------- */
             .modal        { @apply fixed inset-0 z-20 bg-black/40 flex items-center justify-center p-4; }
             .modal-caixa  { @apply bg-white rounded-xl shadow-xl w-full max-w-3xl max-h-[90vh] flex flex-col; }
-            .modal-titulo { @apply text-lg font-semibold px-6 pt-5 pb-3; }
+            .modal-titulo { @apply fonte-titulo text-xl px-6 pt-5 pb-3; }
             .modal-campos { @apply grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3 px-6 overflow-y-auto; }
             .modal-rodape { @apply flex justify-end gap-2 px-6 py-4 border-t mt-4; }
 
