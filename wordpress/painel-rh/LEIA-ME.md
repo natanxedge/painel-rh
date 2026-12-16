@@ -15,6 +15,8 @@ includes/perfis.php      perfis Funcionário e Analista de RH, bloqueio do WP Ad
 includes/senha.php       troca de senha (obrigatória no primeiro acesso)
 includes/usuarios.php    Usuários > Criar pela planilha
 includes/provas.php      "Minhas provas" ([painel_rh_minhas_provas]) e link para o painel
+includes/inicio.php      página inicial automática e [painel_rh_inicio]
+assets/inicio.css        visual do [painel_rh_inicio] com temas que não são o Fang
 assets/painel-rh.js      o painel (telas, tabela, formulário, animações), todo em DOM
 assets/vendor/gsap.min.js  GSAP 3.15.1 para as animações (sem ele, o painel funciona sem animar)
 assets/painel-rh.css     visual do painel (classes prh-, sem Tailwind)
@@ -43,6 +45,17 @@ Outro tema pode fazer o mesmo respondendo ao filtro `painel_rh_tema_script` com 
 `window.FANG` (`painel.menu`: a lista `<ul>` das abas; `menu.fechar()`; `anim`: as animações) e estilizar as classes `prh-*`.
 
 O Apps Script (`apps-script/Code.gs`) **não muda**: o plugin usa a mesma API.
+
+## Página inicial
+Ao ativar ou atualizar o plugin, se o site ainda mostra os posts na página inicial, ele cria a página **Início** com o shortcode
+`[painel_rh_inicio]` e a escolhe como página inicial estática (Configurações > Leitura). Se já houver uma página estática, nada muda:
+basta colocar `[painel_rh_inicio]` nela. O shortcode funciona com qualquer tema e mostra:
+- sem login: o cartão de login (CPF e senha); senha errada volta para a mesma página com o aviso;
+- Administrador e Analista de RH: o Painel de RH;
+- Funcionário: "Olá, nome" e as Minhas provas;
+- outros perfis: boas-vindas com Trocar senha e Sair.
+
+Com o tema Fang 1.5.0+, a página inicial é desenhada pelo tema, com o mesmo comportamento.
 
 ## Perfis e usuários dos funcionários
 O plugin cria dois perfis ao ser ativado ou atualizado:

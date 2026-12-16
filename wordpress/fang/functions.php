@@ -134,6 +134,43 @@ function fang_perfil() {
     <?php
 }
 
+/**
+ * Página inicial estática: cria a página "Início" e a escolhe em Configurações > Leitura, se o site ainda mostra posts.
+ * Com o plugin Painel de RH 1.4.0+, usa a função do plugin (a página leva o [painel_rh_inicio], que funciona com qualquer tema).
+ * Roda ao ativar o tema e uma vez depois de atualizar pelo .zip.
+ */
+function fang_configurar_inicio() {
+    update_option('fang_inicio_versao', '1');
+    if (function_exists('painel_rh_configurar_inicio')) {
+        painel_rh_configurar_inicio();
+        return;
+    }
+    $atual = (int) get_option('page_on_front');
+    if (get_option('show_on_front') === 'page' && $atual && get_post_status($atual) === 'publish') {
+        return;
+    }
+    $pagina = get_page_by_path('inicio');
+    $id = ($pagina && $pagina->post_status !== 'trash') ? $pagina->ID : wp_insert_post(array(
+        'post_type'   => 'page',
+        'post_status' => 'publish',
+        'post_title'  => 'Início',
+        'post_name'   => 'inicio',
+    ));
+    if ($id && !is_wp_error($id)) {
+        if (get_post_status($id) !== 'publish') {
+            wp_update_post(array('ID' => $id, 'post_status' => 'publish'));
+        }
+        update_option('page_on_front', (int) $id);
+        update_option('show_on_front', 'page');
+    }
+}
+add_action('after_switch_theme', 'fang_configurar_inicio');
+add_action('init', function () {
+    if (get_option('fang_inicio_versao') !== '1') {
+        fang_configurar_inicio();
+    }
+}, 21);
+
 /** O usuário pode abrir o Painel de RH (plugin 1.3.0+)? */
 function fang_pode_painel_rh() {
     return function_exists('painel_rh_usuario_pode') && function_exists('painel_rh_link_painel') && painel_rh_usuario_pode();
