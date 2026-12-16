@@ -5,9 +5,12 @@
    ============================================= */
 
 .prh, .prh-menu {
-    --prh-azul: #1e3a8a;
-    --prh-azul-hover: #1e40af;
-    --prh-azul-claro: #eff6ff;
+    /* Cores da marca Fang */
+    --prh-fang-vermelho: #ff0000;
+    --prh-fang-laranja: #ff8c00;
+    --prh-fang-escuro: #c2410c;
+    --prh-fang-claro: #fff4ec;
+    --prh-fang: linear-gradient(135deg, var(--prh-fang-vermelho), var(--prh-fang-laranja));
     --prh-fundo: #f1f5f9;
     --prh-texto: #1e293b;
     --prh-apoio: #64748b;
@@ -25,7 +28,6 @@
     font-size: 14px;
     line-height: 1.45;
     border-radius: var(--prh-raio);
-    overflow: hidden;
     text-align: left;
 }
 .prh *, .prh *::before, .prh *::after, .prh-menu * { box-sizing: border-box; }
@@ -39,22 +41,37 @@ html.prh-sem-rolagem { overflow: hidden; }
 .prh .prh-contador { margin: 0 0 8px; font-size: 12px; color: var(--prh-apoio); }
 .prh .prh-erro { background: #fff; border: 1px solid #fecaca; border-radius: var(--prh-raio); padding: 20px; color: #991b1b; }
 .prh .prh-erro p { margin: 6px 0 10px; }
-.prh .prh-erro a { color: var(--prh-azul); }
+.prh .prh-erro a { color: var(--prh-fang-escuro); }
+
+/* ---------- cor principal Fang ----------
+   prh-bg-fang    → fundo em degradê
+   prh-texto-fang → texto em degradê
+   prh-borda-fang → borda em degradê, mantendo o fundo branco */
+.prh .prh-bg-fang    { background-image: var(--prh-fang); }
+.prh .prh-texto-fang { background-image: var(--prh-fang); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.prh .prh-borda-fang { border: 1px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--prh-fang) border-box; }
 
 /* ---------- cabeçalho ---------- */
-.prh .prh-topo { background: var(--prh-azul); color: #fff; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
-.prh .prh-marca { background: none; border: 0; padding: 0; margin: 0; color: #fff; font: 600 18px/1.3 var(--prh-fonte); cursor: pointer; text-transform: none; letter-spacing: normal; box-shadow: none; }
+/* Vidro fosco: fundo branco translúcido + desfoque do que passa por baixo. Fica preso no topo ao rolar
+   (abaixo da barra preta do WordPress, quando ela aparece). */
+.prh .prh-topo {
+    position: sticky; top: var(--wp-admin--admin-bar--height, 0px); z-index: 30;
+    background: rgba(255,255,255,.6); -webkit-backdrop-filter: blur(12px) saturate(1.5); backdrop-filter: blur(12px) saturate(1.5);
+    border-bottom: 1px solid rgba(255,255,255,.6); box-shadow: 0 1px 2px rgba(15,23,42,.05); color: var(--prh-texto);
+    border-radius: var(--prh-raio) var(--prh-raio) 0 0;
+    padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+}
+.prh .prh-marca { background: none; border: 0; padding: 0; margin: 0; color: var(--prh-texto); font: 600 18px/1.3 var(--prh-fonte); cursor: pointer; text-transform: none; letter-spacing: normal; box-shadow: none; }
 .prh .prh-marca { display: inline-flex; align-items: center; gap: 12px; }
-.prh .prh-subtitulo { font-size: 14px; font-weight: 500; color: rgba(255,255,255,.8); }
+.prh .prh-subtitulo { font-size: 14px; font-weight: 500; color: var(--prh-apoio); }
 
 /* ---------- logo Fang ---------- */
 .prh .prh-logo {
     display: inline-flex; align-items: center; gap: .14em; font-size: 26px; line-height: 1;
-    background: #fff; border-radius: 8px; padding: 4px 10px; box-shadow: 0 1px 2px rgba(15,23,42,.1);
 }
 .prh .prh-logo-simbolo {
     font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 1em; line-height: 1;
-    background: linear-gradient(135deg, #ff0000, #ff8c00); -webkit-background-clip: text; background-clip: text; color: transparent;
+    background-image: var(--prh-fang); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .prh .prh-logo-nome { font-family: "Changa One", sans-serif; font-size: 1em; line-height: 1; color: #000; }
 .prh .prh-nav { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -72,14 +89,14 @@ html.prh-sem-rolagem { overflow: hidden; }
     font-size: 14px; font-weight: 400; line-height: 1.3; cursor: pointer; transition: background .15s, color .15s;
 }
 .prh .prh-btn:disabled { opacity: .5; cursor: default; }
-.prh .prh-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
-.prh .prh-btn-primario { background: var(--prh-azul); color: #fff; }
-.prh .prh-btn-primario:hover:not(:disabled) { background: var(--prh-azul-hover); color: #fff; }
-.prh .prh-btn-secundario { background: #fff; border-color: var(--prh-azul); color: var(--prh-azul); }
-.prh .prh-btn-secundario:hover { background: var(--prh-azul-claro); color: var(--prh-azul); }
-.prh .prh-btn-nav { background: transparent; border-color: rgba(255,255,255,.4); color: #fff; padding: 4px 12px; }
-.prh .prh-btn-nav:hover { background: rgba(255,255,255,.12); color: #fff; }
-.prh .prh-btn-nav.prh-ativo { background: #fff; border-color: #fff; color: var(--prh-azul); }
+.prh .prh-btn:focus-visible { outline: 2px solid #fdba74; outline-offset: 2px; }
+.prh .prh-btn-primario { background: var(--prh-fang); color: #fff; font-weight: 500; box-shadow: 0 1px 2px rgba(15,23,42,.1); }
+.prh .prh-btn-primario:hover:not(:disabled) { background: var(--prh-fang); color: #fff; filter: brightness(1.1); box-shadow: 0 2px 6px rgba(15,23,42,.15); }
+.prh .prh-btn-secundario { background: #fff; border-color: var(--prh-fang-escuro); color: var(--prh-fang-escuro); }
+.prh .prh-btn-secundario:hover { background: var(--prh-fang-claro); color: var(--prh-fang-escuro); }
+.prh .prh-btn-nav { background: transparent; border-color: transparent; color: #334155; padding: 4px 12px; }
+.prh .prh-btn-nav:hover { background: rgba(255,255,255,.7); border-color: var(--prh-borda); color: #334155; }
+.prh .prh-btn-nav.prh-ativo { background: var(--prh-fang); border-color: transparent; color: #fff; font-weight: 500; box-shadow: 0 1px 2px rgba(15,23,42,.1); }
 .prh .prh-btn-pequeno { padding: 4px 8px; font-size: 12px; }
 
 /* ---------- campos ---------- */
@@ -87,7 +104,7 @@ html.prh-sem-rolagem { overflow: hidden; }
     width: 100%; max-width: none; margin: 0; border-radius: 6px; border: 1px solid var(--prh-borda-campo);
     background: #fff; color: var(--prh-texto); padding: 8px 12px; font: 14px/1.4 var(--prh-fonte); box-shadow: none; min-height: 0;
 }
-.prh .prh-campo:focus { outline: none; border-color: var(--prh-azul); box-shadow: 0 0 0 3px rgba(30,58,138,.2); }
+.prh .prh-campo:focus { outline: none; border-color: var(--prh-fang-laranja); box-shadow: 0 0 0 3px rgba(255,140,0,.4); }
 .prh .prh-campo-fixo { background: var(--prh-fundo); color: var(--prh-apoio); }
 .prh .prh-rotulo { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--prh-apoio); margin: 0; font-weight: 400; }
 .prh .prh-busca { width: 288px; max-width: 100%; }
@@ -99,8 +116,8 @@ html.prh-sem-rolagem { overflow: hidden; }
     background: #fff; border: 1px solid var(--prh-borda); border-radius: var(--prh-raio); padding: 20px; margin: 0;
     cursor: pointer; transition: border-color .15s, box-shadow .15s; font-family: var(--prh-fonte); text-transform: none; color: var(--prh-texto);
 }
-.prh .prh-cartao:hover, .prh .prh-cartao:focus-visible { border-color: var(--prh-azul); box-shadow: 0 2px 8px rgba(15,23,42,.1); background: #fff; }
-.prh .prh-cartao-titulo { font-weight: 600; font-size: 16px; color: var(--prh-azul); margin-bottom: 4px; }
+.prh .prh-cartao:hover, .prh .prh-cartao:focus-visible { border-color: var(--prh-fang-laranja); box-shadow: 0 2px 8px rgba(15,23,42,.1); background: #fff; }
+.prh .prh-cartao-titulo { font-weight: 600; font-size: 16px; color: var(--prh-fang-escuro); margin-bottom: 4px; }
 .prh .prh-cartao-texto { font-size: 14px; color: var(--prh-apoio); }
 
 /* ---------- tabela ---------- */
@@ -110,9 +127,9 @@ html.prh-sem-rolagem { overflow: hidden; }
     box-shadow: 0 1px 2px rgba(15,23,42,.05); overflow: auto; max-height: calc(100vh - 240px);
 }
 .prh .prh-tabela { min-width: 100%; width: auto; border-collapse: collapse; border: 0; margin: 0; font-size: 14px; background: #fff; table-layout: auto; }
-.prh .prh-tabela thead { position: sticky; top: 0; z-index: 2; }
+.prh .prh-tabela thead { position: sticky; top: 0; z-index: 2; background: var(--prh-fang); }
 .prh .prh-tabela th {
-    background: var(--prh-azul); color: #fff; padding: 10px 12px; text-align: left; font-size: 12px; font-weight: 600;
+    background: transparent; color: #fff; padding: 10px 12px; text-align: left; font-size: 12px; font-weight: 600;
     text-transform: uppercase; letter-spacing: .03em; white-space: nowrap; border: 0; border-left: 1px solid rgba(255,255,255,.1);
 }
 .prh .prh-tabela td {
@@ -120,9 +137,9 @@ html.prh-sem-rolagem { overflow: hidden; }
     border-top: 1px solid #f1f5f9; background: #fff; vertical-align: middle; color: var(--prh-texto);
 }
 .prh .prh-tabela tbody tr:nth-child(even) td { background: var(--prh-zebra); }
-.prh .prh-tabela tbody tr:hover td { background: var(--prh-azul-claro); }
+.prh .prh-tabela tbody tr:hover td { background: var(--prh-fang-claro); }
 .prh .prh-tabela .prh-col-acoes { position: sticky; left: 0; z-index: 1; width: 1px; padding: 4px 8px; border-left: 0; }
-.prh .prh-tabela th.prh-col-acoes { z-index: 3; }
+.prh .prh-tabela th.prh-col-acoes { z-index: 3; background: var(--prh-fang-vermelho); }
 .prh .prh-truncar { overflow: hidden; text-overflow: ellipsis; }
 
 /* ---------- etiquetas e contatos ---------- */
@@ -138,9 +155,9 @@ html.prh-sem-rolagem { overflow: hidden; }
 .prh .prh-chip-whats:hover { background: #dcfce7; color: #166534; }
 .prh .prh-link-email {
     display: inline-flex; align-items: center; gap: 4px; background: none; border: 0; padding: 0; margin: 0;
-    color: #1e40af; cursor: pointer; font: inherit; text-transform: none; box-shadow: none; min-height: 0;
+    color: var(--prh-fang-escuro); cursor: pointer; font: inherit; text-transform: none; box-shadow: none; min-height: 0;
 }
-.prh .prh-link-email:hover { text-decoration: underline; background: none; color: #1e40af; }
+.prh .prh-link-email:hover { text-decoration: underline; background: none; color: var(--prh-fang-escuro); }
 .prh .prh-seta { font-size: 11px; }
 
 /* ---------- menu suspenso (fica no <body>) ---------- */
