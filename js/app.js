@@ -134,6 +134,74 @@ function tagStatus(v) {
     return el("span", { class: "rounded-full px-2 py-0.5 text-xs " + cor, text: v });
 }
 
+// ---------- contatos: WhatsApp e email ----------
+const COL_TELEFONE = /telefone|celular|whats|fone/i;
+const COL_EMAIL = /e-?mail/i;
+const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// Converte um telefone em número do wa.me (com 55 do Brasil). Retorna "" se não parecer telefone.
+function numeroWhats(t) {
+    let n = String(t).replace(/\D/g, "").replace(/^0+/, "");
+    if (n.length === 10 || n.length === 11) n = "55" + n;
+    return /^55\d{10,11}$/.test(n) ? n : "";
+}
+
+function celulaTelefone(v) {
+    const box = el("div", { class: "flex flex-wrap gap-1" });
+    v.split(/\s*(?:[\/,;|]|\se\s)\s*/).filter(Boolean).forEach(t => {
+        const n = numeroWhats(t);
+        box.appendChild(n
+            ? el("a", { href: "https://wa.me/" + n, target: "_blank", rel: "noopener", title: "Abrir no WhatsApp",
+                class: "inline-flex items-center gap-1 rounded-full bg-green-50 text-green-800 border border-green-200 px-2 py-0.5 text-xs hover:bg-green-100" },
+                [el("span", { "aria-hidden": "true", text: "🟢" }), el("span", { text: t })])
+            : el("span", { text: t }));
+    });
+    return box;
+}
+
+function fecharMenuEmail() {
+    const m = $("menuEmail");
+    if (m) m.remove();
+}
+
+async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); }
+    catch {
+        const t = el("textarea", { class: "fixed opacity-0" }); t.value = texto;
+        document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove();
+    }
+    aviso("Email copiado: " + texto);
+}
+
+function abrirMenuEmail(botao, email) {
+    const jaAberto = $("menuEmail")?.dataset.email === email;
+    fecharMenuEmail();
+    if (jaAberto) return;
+    const r = botao.getBoundingClientRect();
+    const item = "block w-full text-left px-4 py-2 text-sm hover:bg-slate-100";
+    const menu = el("div", { id: "menuEmail", "data-email": email, role: "menu",
+        class: "fixed z-40 min-w-[11rem] rounded-lg border border-slate-200 bg-white py-1 shadow-lg" }, [
+        el("button", { type: "button", role: "menuitem", class: item, text: "📋 Copiar email", onclick: () => { fecharMenuEmail(); copiar(email); } }),
+        el("a", { role: "menuitem", class: item, href: "mailto:" + email, text: "✉️ Enviar email", onclick: fecharMenuEmail })
+    ]);
+    document.body.appendChild(menu);
+    const top = r.bottom + 4 + menu.offsetHeight > window.innerHeight ? r.top - menu.offsetHeight - 4 : r.bottom + 4;
+    menu.style.top = top + "px";
+    menu.style.left = Math.min(r.left, window.innerWidth - menu.offsetWidth - 8) + "px";
+}
+
+function celulaEmail(v) {
+    return el("button", { type: "button", title: "Copiar ou enviar email", "aria-haspopup": "menu",
+        class: "inline-flex items-center gap-1 text-blue-800 hover:underline",
+        onclick: ev => { ev.stopPropagation(); abrirMenuEmail(ev.currentTarget, v.trim()); } },
+        [el("span", { text: v }), el("span", { "aria-hidden": "true", class: "text-xs", text: "▾" })]);
+}
+
+document.addEventListener("click", ev => { if (!ev.target.closest("#menuEmail")) fecharMenuEmail(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") fecharMenuEmail(); });
+window.addEventListener("resize", fecharMenuEmail);
+document.addEventListener("scroll", fecharMenuEmail, true);
+
 function desenhar(filtro) {
     const d = estado.dados, m = $("main"); m.innerHTML = "";
     const busca = el("input", { type: "search", placeholder: "Buscar…", class: "rounded-md border border-slate-300 px-3 py-2 w-full sm:w-72" });
@@ -145,30 +213,38 @@ function desenhar(filtro) {
     ]));
 
     const tbody = el("tbody");
-    const thead = el("thead", { class: "bg-slate-200 sticky top-0 z-10" }, [el("tr", {}, [el("th", { class: "sticky left-0 bg-slate-200" })].concat(
-        d.headers.map(h => el("th", { class: "px-3 py-2 text-left font-medium whitespace-nowrap", text: h }))))]);
-    m.appendChild(el("div", { class: "bg-white rounded-lg border border-slate-200 overflow-auto max-h-[calc(100vh-180px)]" }, [
+    const thead = el("thead", { class: "bg-blue-900 text-white sticky top-0 z-10" }, [el("tr", {}, [el("th", { class: "sticky left-0 bg-blue-900 w-px" })].concat(
+        d.headers.map(h => el("th", { class: "px-3 py-2.5 text-left text-xs font-semibold uppercase tracking-wide whitespace-nowrap border-l border-white/10", text: h }))))]);
+    const contador = el("p", { class: "text-xs text-slate-500 mb-2" });
+    m.appendChild(contador);
+    m.appendChild(el("div", { class: "bg-white rounded-xl border border-slate-200 shadow-sm overflow-auto max-h-[calc(100vh-200px)]" }, [
         el("table", { class: "min-w-full text-sm" }, [thead, tbody])
     ]));
     const ehStatus = d.headers.map(h => /^(status|resultado|ativo)$/i.test(h) || /^decis/i.test(h));
+    const ehTelefone = d.headers.map(h => COL_TELEFONE.test(h));
 
     function corpo(f) {
         tbody.innerHTML = "";
         const q = f.trim().toLowerCase();
         const linhas = d.rows.filter(r => !q || r.values.join(" ").toLowerCase().includes(q));
+        contador.textContent = linhas.length + (linhas.length === 1 ? " registro" : " registros") + (q ? " encontrados de " + d.rows.length : "");
         if (!linhas.length) {
             tbody.appendChild(el("tr", {}, [el("td", { colspan: d.headers.length + 1, class: "py-10 text-center text-slate-500", text: "Nenhum registro." })]));
             return;
         }
-        linhas.forEach(r => {
-            const tr = el("tr", { class: "border-t border-slate-100 hover:bg-slate-50" }, [
-                el("td", { class: "sticky left-0 bg-white px-2 py-1" }, [
+        linhas.forEach((r, i) => {
+            const fundo = i % 2 ? "bg-slate-50" : "bg-white";
+            const tr = el("tr", { class: "group border-t border-slate-100 hover:bg-blue-50 " + fundo }, [
+                el("td", { class: "sticky left-0 px-2 py-1 group-hover:bg-blue-50 " + fundo }, [
                     el("button", { class: "rounded border border-blue-900 text-blue-900 px-2 py-1 text-xs", text: "Editar", onclick: () => formulario(r) })
                 ])
             ]);
             r.values.forEach((v, j) => {
-                const td = el("td", { class: "px-3 py-2 whitespace-nowrap max-w-xs truncate", title: v });
-                if (ehStatus[j] && v) td.appendChild(tagStatus(v)); else td.textContent = v;
+                const td = el("td", { class: "px-3 py-2 whitespace-nowrap max-w-xs truncate border-l border-slate-100", title: v });
+                if (ehStatus[j] && v) td.appendChild(tagStatus(v));
+                else if (ehTelefone[j] && v) { td.classList.remove("truncate"); td.appendChild(celulaTelefone(v)); }
+                else if (v && RE_EMAIL.test(v.trim())) td.appendChild(celulaEmail(v));
+                else td.textContent = v;
                 tr.appendChild(td);
             });
             tbody.appendChild(tr);
