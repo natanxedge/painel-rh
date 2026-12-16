@@ -3,8 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de RH</title>
+    <title>Fang · Painel de RH</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%23ff0000%22/%3E%3Cstop offset=%221%22 stop-color=%22%23ff8c00%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Ctext x=%2250%22 y=%2286%22 font-size=%2290%22 font-weight=%22900%22 text-anchor=%22middle%22 fill=%22url(%23g)%22%3E方%3C/text%3E%3C/svg%3E">
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One&family=Noto+Sans+SC:wght@900&display=swap" rel="stylesheet">
 
     <!-- =============================================
          ESTILOS DO PAINEL
@@ -20,10 +24,21 @@
             .texto-apoio   { @apply text-sm text-slate-500; }
             .painel        { @apply bg-white rounded-xl shadow; }
 
+            /* ---------- logo Fang ----------
+               O tamanho vem do font-size da classe de tamanho (logo-topo, logo-entrada…);
+               símbolo, nome e espaço acompanham em "em". */
+            .logo        { display: inline-flex; align-items: center; gap: 0.14em; font-size: 100px; line-height: 1; }
+            .logo-symbol { font-family: "Noto Sans SC", sans-serif; font-weight: 900; font-size: 1em; line-height: 1;
+                           background: linear-gradient(135deg, #ff0000, #ff8c00); -webkit-background-clip: text; background-clip: text; color: transparent; }
+            .logo-name   { font-family: "Changa One", sans-serif; font-size: 1em; line-height: 1; color: #000; }
+            .logo-topo     { @apply bg-white rounded-lg px-2.5 py-1 shadow-sm; font-size: 26px; }
+            .logo-entrada  { font-size: 56px; }
+
             /* ---------- cabeçalho ---------- */
-            .topo          { @apply bg-blue-900 text-white; }
-            .topo-conteudo { @apply max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4; }
-            .topo-marca    { @apply text-lg font-semibold cursor-pointer; }
+            .topo           { @apply bg-blue-900 text-white; }
+            .topo-conteudo  { @apply max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center gap-4; }
+            .topo-marca     { @apply flex items-center gap-3 cursor-pointer; }
+            .topo-subtitulo { @apply text-sm font-medium text-white/80 hidden sm:inline; }
 
             /* ---------- botões ---------- */
             .btn            { @apply inline-flex items-center justify-center gap-1 rounded-md px-4 py-2 text-sm transition disabled:opacity-50; }
@@ -88,7 +103,10 @@
 
     <header class="topo">
         <div class="topo-conteudo">
-            <h1 id="home" class="topo-marca">Painel de RH</h1>
+            <h1 id="home" class="topo-marca" title="Ir para o início">
+                <span class="logo logo-topo" role="img" aria-label="Fang"><span class="logo-symbol" aria-hidden="true">方</span><span class="logo-name" aria-hidden="true">Fang</span></span>
+                <span class="topo-subtitulo">Painel de RH</span>
+            </h1>
             <nav id="nav" class="flex flex-wrap gap-2"></nav>
             <button id="sair" class="hidden btn btn-claro ml-auto">Sair</button>
         </div>
